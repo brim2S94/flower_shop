@@ -1,14 +1,17 @@
-import express, { type Express, type Request, type Response } from "express";
+import express, { type Express } from "express";
 import { sequelize } from "./db/db.config.js";
 import { redis } from "./db/redis.config.js";
+import cookieParser from "cookie-parser";
+import { authRouter } from "./routes/auth.routes.js";
 
 const port = 5000;
 
 const app: Express = express();
 
-app.get("/", (req: Request, res: Response) => {
-    res.send("Hello World!");
-});
+app.use(cookieParser());
+app.use(express.json());
+
+app.use("/auth", authRouter);
 
 try {
     await sequelize.authenticate();
