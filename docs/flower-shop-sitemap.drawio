@@ -1,0 +1,117 @@
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="flower-shop-sitemap" name="Карта сайта">
+    <mxGraphModel dx="1317" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=0;fontFamily=Arial;fontSize=30;fontStyle=1;fontColor=#203B2D;" value="Магазин цветов · карта сайта" vertex="1">
+          <mxGeometry height="47" width="1010" x="79" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="public-frame" parent="1" style="rounded=1;arcSize=5;html=0;connectable=0;strokeWidth=1;fillColor=#F4F8F3;strokeColor=#C8D9CA;" value="" vertex="1">
+          <mxGeometry height="417" width="1010" x="79" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-frame" parent="1" style="rounded=1;arcSize=5;html=0;connectable=0;strokeWidth=1;fillColor=#FCF6F7;strokeColor=#E6CDD3;" value="" vertex="1">
+          <mxGeometry height="232" width="1010" x="79" y="539" as="geometry" />
+        </mxCell>
+        <mxCell id="public-title" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=0;fontFamily=Arial;fontSize=19;fontStyle=1;fontColor=#2C5D43;" value="Публичная часть" vertex="1">
+          <mxGeometry height="34" width="330" x="103" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-title" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=0;fontFamily=Arial;fontSize=19;fontStyle=1;fontColor=#713C4C;" value="Администрирование" vertex="1">
+          <mxGeometry height="34" width="330" x="103" y="549" as="geometry" />
+        </mxCell>
+        <mxCell id="home" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;fillColor=#2C5D43;strokeColor=#2C5D43;fontColor=#FFFFFF;" value="Главная" vertex="1">
+          <mxGeometry height="53" width="190" x="489" y="153" as="geometry" />
+        </mxCell>
+        <mxCell id="contacts" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#739C82;fontColor=#203B2D;" value="Контакты" vertex="1">
+          <mxGeometry height="53" width="190" x="116" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="catalog" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#739C82;fontColor=#203B2D;" value="Каталог" vertex="1">
+          <mxGeometry height="53" width="190" x="354" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="cart" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#739C82;fontColor=#203B2D;" value="Корзина" vertex="1">
+          <mxGeometry height="53" width="190" x="624" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="guestbook" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#739C82;fontColor=#203B2D;" value="Гостевая книга" vertex="1">
+          <mxGeometry height="53" width="190" x="862" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="product" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#739C82;fontColor=#203B2D;" value="Карточка букета" vertex="1">
+          <mxGeometry height="53" width="190" x="354" y="427" as="geometry" />
+        </mxCell>
+        <mxCell id="checkout" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#739C82;fontColor=#203B2D;" value="Оформление заказа" vertex="1">
+          <mxGeometry height="53" width="230" x="604" y="427" as="geometry" />
+        </mxCell>
+        <mxCell id="login" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;fillColor=#844859;strokeColor=#844859;fontColor=#FFFFFF;" value="Вход администратора" vertex="1">
+          <mxGeometry height="49" width="250" x="459" y="591" as="geometry" />
+        </mxCell>
+        <mxCell id="products-admin" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#B67E8D;fontColor=#5B3541;" value="Управление букетами" vertex="1">
+          <mxGeometry height="49" width="255" x="256" y="691" as="geometry" />
+        </mxCell>
+        <mxCell id="orders-admin" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#B67E8D;fontColor=#5B3541;" value="Управление заказами" vertex="1">
+          <mxGeometry height="49" width="255" x="657" y="691" as="geometry" />
+        </mxCell>
+        <mxCell id="home-contacts" edge="1" parent="1" source="home" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=2;strokeColor=#52635A;endArrow=block;endFill=1;exitY=1;entryX=0.5;entryY=0;exitX=0.18;" target="contacts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="523.2" y="226" />
+              <mxPoint x="211" y="226" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="home-catalog" edge="1" parent="1" source="home" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=2;strokeColor=#52635A;endArrow=block;endFill=1;exitY=1;entryX=0.5;entryY=0;exitX=0.39;" target="catalog">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="563.1" y="242" />
+              <mxPoint x="449" y="242" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="home-cart" edge="1" parent="1" source="home" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=2;strokeColor=#52635A;endArrow=block;endFill=1;exitY=1;entryX=0.5;entryY=0;exitX=0.61;" target="cart">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="604.9" y="242" />
+              <mxPoint x="719" y="242" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="home-guestbook" edge="1" parent="1" source="home" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=2;strokeColor=#52635A;endArrow=block;endFill=1;exitY=1;entryX=0.5;entryY=0;exitX=0.82;" target="guestbook">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="644.8" y="226" />
+              <mxPoint x="957" y="226" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="catalog-product" edge="1" parent="1" source="catalog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=2;strokeColor=#52635A;endArrow=block;endFill=1;exitY=1;entryX=0.5;entryY=0;exitX=0.5;" target="product">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="product-cart" edge="1" parent="1" source="product" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=2;strokeColor=#52635A;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.72;" target="cart">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="582" y="453.5" />
+              <mxPoint x="582" y="306.16" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cart-checkout" edge="1" parent="1" source="cart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=2;strokeColor=#52635A;endArrow=block;endFill=1;exitY=1;entryX=0.5;entryY=0;exitX=0.5;" target="checkout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="login-products" edge="1" parent="1" source="login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=2;strokeColor=#52635A;endArrow=block;endFill=1;exitY=1;entryX=0.5;entryY=0;exitX=0.25;" target="products-admin">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="521.5" y="667" />
+              <mxPoint x="383.5" y="667" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="login-orders" edge="1" parent="1" source="login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=2;strokeColor=#52635A;endArrow=block;endFill=1;exitY=1;entryX=0.5;entryY=0;exitX=0.75;" target="orders-admin">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="646.5" y="667" />
+              <mxPoint x="784.5" y="667" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

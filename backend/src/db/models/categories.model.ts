@@ -10,18 +10,20 @@ export class Categories extends Model<InferAttributes<Categories>, InferCreation
 Categories.init(
     {
         id: {
+            field: "category_id",
             type: DataTypes.BIGINT,
             primaryKey: true,
             autoIncrement: true,
         },
         name: {
+            field: "category_name",
             type: DataTypes.STRING,
             allowNull: false,
         },
     },
     {
         sequelize,
-        tableName: "categories",
+        tableName: "product_categories",
         timestamps: false,
     },
 );
