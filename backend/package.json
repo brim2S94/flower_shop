@@ -2,6 +2,8 @@
     "name": "flower_shop",
     "version": "1.0.0",
     "scripts": {
+        "build": "tsc -p src/tsconfig.json",
+        "db:migrate": "node dist/db/migrate.js",
         "start": "node dist/app.js"
     },
     "type": "module",

@@ -21,12 +21,8 @@ app.use("/orders", ordersRouter);
 app.use("/admin", adminRouter);
 app.use(serverErrorMiddleware);
 
-try {
-    await sequelize.authenticate();
-    console.log("Подключение к БД установлено");
-} catch (error) {
-    console.error("Ошибка при подключении к БД", error);
-}
+await sequelize.authenticate();
+console.log("Подключение к БД установлено");
 
 await redis.connect();
 console.log("Redis:", await redis.ping());
