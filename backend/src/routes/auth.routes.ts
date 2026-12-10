@@ -9,6 +9,6 @@ const authController = new AuthController(User);
 authRouter.post("/register", authController.registerUser.bind(authController));
 authRouter.post("/login", authController.logInUser.bind(authController));
 authRouter.delete("/logout", authController.logOutUser.bind(authController));
-authRouter.post("/refresh", refreshTokenMiddleware, (req, res) => {
-    res.json({ accessToken: res.locals.accessToken });
+authRouter.post("/refresh", refreshTokenMiddleware, (_req, res) => {
+    res.json({ accessToken: res.locals.accessToken, role: res.locals.role });
 });

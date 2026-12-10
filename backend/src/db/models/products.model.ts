@@ -3,34 +3,34 @@ import type { InferAttributes, InferCreationAttributes, CreationOptional } from 
 import { DataTypes, Model } from "sequelize";
 
 export class Products extends Model<InferAttributes<Products>, InferCreationAttributes<Products>> {
-    declare id: CreationOptional<number>;
-    declare name: string;
-    declare image: string;
-    declare description: string;
-    declare categoty_id: CreationOptional<number>;
+    declare product_id: CreationOptional<number | string>;
+    declare product_name: string;
+    declare product_image: string;
+    declare product_description: string;
+    declare category_id: CreationOptional<number>;
     declare price: number;
 }
 
 Products.init(
     {
-        id: {
+        product_id: {
             type: DataTypes.BIGINT,
             primaryKey: true,
             autoIncrement: true,
         },
-        name: {
+        product_name: {
             type: DataTypes.STRING,
             allowNull: false,
         },
-        image: {
+        product_image: {
             type: DataTypes.STRING,
             allowNull: false,
         },
-        description: {
+        product_description: {
             type: DataTypes.STRING,
             allowNull: false,
         },
-        categoty_id: {
+        category_id: {
             type: DataTypes.BIGINT,
             allowNull: false,
         },

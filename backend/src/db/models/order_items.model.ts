@@ -4,7 +4,7 @@ import { DataTypes, Model } from "sequelize";
 
 export class OrderItems extends Model<InferAttributes<OrderItems>, InferCreationAttributes<OrderItems>> {
     declare order_id: CreationOptional<number>;
-    declare product_id: CreationOptional<number>;
+    declare product_id: CreationOptional<number | string>;
     declare quantity: CreationOptional<number>;
 }
 
@@ -13,7 +13,6 @@ OrderItems.init(
         order_id: {
             type: DataTypes.BIGINT,
             primaryKey: true,
-            autoIncrement: true,
         },
         product_id: {
             type: DataTypes.BIGINT,
