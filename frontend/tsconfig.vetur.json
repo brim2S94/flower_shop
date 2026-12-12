@@ -1,0 +1,7 @@
+{
+    "extends": "./tsconfig.app.json",
+    "compilerOptions": {
+        "moduleResolution": "node16",
+        "module": "Node16"
+    }
+}
