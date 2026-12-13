@@ -1,51 +1,639 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net">
-<diagram id="flower-shop-api" name="Карта API">
-<mxGraphModel dx="1440" dy="944" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="944" math="0" shadow="0">
-<root>
-<mxCell id="0"/>
-<mxCell id="1" parent="0"/>
-<mxCell id="paper" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#F7F9FD;strokeColor=none;arcSize=2;" vertex="1" parent="1"><mxGeometry x="22" y="20" width="1396" height="904" as="geometry"/></mxCell>
-<mxCell id="eyebrow" value="FLOWER SHOP  /  КУРСОВОЙ ПРОЕКТ" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=12;fontColor=#4A6490;spacing=0;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="44" y="32" width="1360" height="22" as="geometry"/></mxCell>
-<mxCell id="title" value="Карта эндпоинтов API" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=30;fontColor=#172B46;spacing=0;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="44" y="55" width="1360" height="46" as="geometry"/></mxCell>
-<mxCell id="entry" value="&lt;b&gt;HTTP API · Express&lt;/b&gt;&lt;br&gt;http://localhost:5000" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#172B46;strokeColor=none;fontColor=#FFFFFF;fontSize=17;" vertex="1" parent="1"><mxGeometry x="530" y="123" width="380" height="58" as="geometry"/></mxCell>
-<mxCell id="public" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#EDF7F3;strokeColor=#BCDCCC;strokeWidth=1.5;" vertex="1" parent="1"><mxGeometry x="44" y="219" width="430" height="579" as="geometry"/></mxCell>
-<mxCell id="order" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#EEF4FD;strokeColor=#C7D9F6;strokeWidth=1.5;" vertex="1" parent="1"><mxGeometry x="496" y="219" width="320" height="579" as="geometry"/></mxCell>
-<mxCell id="admin" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#F3EFFC;strokeColor=#D9CEF2;strokeWidth=1.5;" vertex="1" parent="1"><mxGeometry x="838" y="219" width="558" height="579" as="geometry"/></mxCell>
-<mxCell id="to-public" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#559379;strokeWidth=2;endArrow=block;endFill=1;exitX=0.15;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="entry" target="public"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="to-order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6584C2;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="entry" target="order"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="to-admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9476C9;strokeWidth=2;endArrow=block;endFill=1;exitX=0.85;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="entry" target="admin"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="p-title" value="Открытые маршруты и сессия" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=19;fontColor=#174D3E;spacing=0;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="62" y="233" width="394" height="29" as="geometry"/></mxCell>
-<mxCell id="p-caption" value="Открытый доступ или refresh-cookie" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=13;fontColor=#3B6256;spacing=0;" vertex="1" parent="1"><mxGeometry x="62" y="266" width="394" height="32" as="geometry"/></mxCell>
-<mxCell id="ep-products" value="&lt;b&gt;&lt;font color=&quot;#176648&quot;&gt;GET&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/products&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#3C5068&quot;&gt;200 · Каталог, фильтр ?categoryId=…&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=14;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="62" y="306" width="394" height="59" as="geometry"/></mxCell>
-<mxCell id="ep-register" value="&lt;b&gt;&lt;font color=&quot;#2457A0&quot;&gt;POST&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/auth/register&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#3C5068&quot;&gt;201 · Регистрация с ролью user&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=14;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="62" y="378" width="394" height="59" as="geometry"/></mxCell>
-<mxCell id="ep-login" value="&lt;b&gt;&lt;font color=&quot;#2457A0&quot;&gt;POST&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/auth/login&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#3C5068&quot;&gt;200 · Access JWT и refresh-cookie&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=14;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="62" y="450" width="394" height="59" as="geometry"/></mxCell>
-<mxCell id="ep-refresh" value="&lt;b&gt;&lt;font color=&quot;#2457A0&quot;&gt;POST&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/auth/refresh&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#3C5068&quot;&gt;200 · Новый access JWT по refresh-cookie&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=14;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="62" y="522" width="394" height="59" as="geometry"/></mxCell>
-<mxCell id="ep-logout" value="&lt;b&gt;&lt;font color=&quot;#A9374A&quot;&gt;DELETE&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/auth/logout&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#3C5068&quot;&gt;200 · Отзыв сессии по refresh-cookie&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=14;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="62" y="594" width="394" height="59" as="geometry"/></mxCell>
-<mxCell id="p-note" value="&lt;b&gt;Вход и обновление&lt;/b&gt;&lt;br&gt;Access JWT возвращается в JSON.&lt;br&gt;Refresh-токен передаётся в HttpOnly cookie; в Redis хранится его хеш." style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=13;fontColor=#31574D;spacing=0;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="62" y="678" width="394" height="88" as="geometry"/></mxCell>
-<mxCell id="o-title" value="Заказы" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=19;fontColor=#283F78;spacing=0;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="514" y="233" width="284" height="29" as="geometry"/></mxCell>
-<mxCell id="o-caption" value="Bearer JWT · роль user или admin" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=13;fontColor=#415885;spacing=0;" vertex="1" parent="1"><mxGeometry x="514" y="266" width="284" height="32" as="geometry"/></mxCell>
-<mxCell id="ep-orders" value="&lt;b&gt;&lt;font color=&quot;#2457A0&quot;&gt;POST&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/orders&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#3C5068&quot;&gt;201 · Создать заказ, вернуть orderId&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=14;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="514" y="306" width="284" height="62" as="geometry"/></mxCell>
-<mxCell id="order-input" value="&lt;b&gt;Входные данные&lt;/b&gt;&lt;br&gt;items: [{ productId, quantity }]&lt;br&gt;ID пользователя берётся из JWT." style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#F8FBFF;strokeColor=#C7D9F6;align=left;spacingLeft=12;fontSize=13;fontColor=#304B79;" vertex="1" parent="1"><mxGeometry x="514" y="387" width="284" height="106" as="geometry"/></mxCell>
-<mxCell id="order-flow" value="&lt;b&gt;Порядок обработки&lt;/b&gt;&lt;br&gt;1. Проверка тела через Zod&lt;br&gt;2. Поиск товаров в PostgreSQL&lt;br&gt;3. Заказ и позиции в транзакции" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#F8FBFF;strokeColor=#C7D9F6;align=left;spacingLeft=12;fontSize=13;fontColor=#304B79;" vertex="1" parent="1"><mxGeometry x="514" y="510" width="284" height="126" as="geometry"/></mxCell>
-<mxCell id="o-note" value="401 · Токен отсутствует, истёк или недействителен" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=13;fontColor=#415885;spacing=0;" vertex="1" parent="1"><mxGeometry x="514" y="659" width="284" height="50" as="geometry"/></mxCell>
-<mxCell id="a-title" value="Администрирование" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=19;fontColor=#533B82;spacing=0;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="856" y="233" width="522" height="29" as="geometry"/></mxCell>
-<mxCell id="a-caption" value="Bearer JWT → проверка роли admin на всём роутере" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=13;fontColor=#634F89;spacing=0;" vertex="1" parent="1"><mxGeometry x="856" y="266" width="522" height="29" as="geometry"/></mxCell>
-<mxCell id="a-products" value="ТОВАРЫ" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=12;fontColor=#634F89;spacing=0;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="856" y="301" width="522" height="20" as="geometry"/></mxCell>
-<mxCell id="ep-products-0" value="&lt;b&gt;&lt;font color=&quot;#176648&quot;&gt;GET&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/products&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 200 · Список" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="856" y="326" width="522" height="35" as="geometry"/></mxCell>
-<mxCell id="ep-products-1" value="&lt;b&gt;&lt;font color=&quot;#2457A0&quot;&gt;POST&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/products&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 201 · Создать" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="856" y="368" width="522" height="35" as="geometry"/></mxCell>
-<mxCell id="ep-products-2" value="&lt;b&gt;&lt;font color=&quot;#176648&quot;&gt;GET&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/products/:id&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 200 · Получить по ID" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="856" y="410" width="522" height="35" as="geometry"/></mxCell>
-<mxCell id="ep-products-3" value="&lt;b&gt;&lt;font color=&quot;#6552A5&quot;&gt;PUT&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/products/:id&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 200 · Обновить" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="856" y="452" width="522" height="35" as="geometry"/></mxCell>
-<mxCell id="ep-products-4" value="&lt;b&gt;&lt;font color=&quot;#A9374A&quot;&gt;DELETE&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/products/:id&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 204 · Удалить" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="856" y="494" width="522" height="35" as="geometry"/></mxCell>
-<mxCell id="a-categories" value="КАТЕГОРИИ" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=12;fontColor=#634F89;spacing=0;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="856" y="540" width="522" height="20" as="geometry"/></mxCell>
-<mxCell id="ep-categories-0" value="&lt;b&gt;&lt;font color=&quot;#176648&quot;&gt;GET&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/categories&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 200 · Список" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="856" y="565" width="522" height="35" as="geometry"/></mxCell>
-<mxCell id="ep-categories-1" value="&lt;b&gt;&lt;font color=&quot;#2457A0&quot;&gt;POST&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/categories&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 201 · Создать" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="856" y="607" width="522" height="35" as="geometry"/></mxCell>
-<mxCell id="ep-categories-2" value="&lt;b&gt;&lt;font color=&quot;#176648&quot;&gt;GET&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/categories/:id&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 200 · Получить по ID" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="856" y="649" width="522" height="35" as="geometry"/></mxCell>
-<mxCell id="ep-categories-3" value="&lt;b&gt;&lt;font color=&quot;#6552A5&quot;&gt;PUT&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/categories/:id&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 200 · Обновить" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="856" y="691" width="522" height="35" as="geometry"/></mxCell>
-<mxCell id="ep-categories-4" value="&lt;b&gt;&lt;font color=&quot;#A9374A&quot;&gt;DELETE&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/categories/:id&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 204 · Удалить" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" vertex="1" parent="1"><mxGeometry x="856" y="733" width="522" height="35" as="geometry"/></mxCell>
-<mxCell id="legend" value="&lt;b&gt;Общие ответы&lt;/b&gt; &amp;nbsp; 400 — некорректный запрос · 401 — недействительные данные авторизации · 403 — недостаточно прав · 404 — ресурс не найден&lt;br&gt;409 — конфликт данных или связей · 500 — ошибка сервера" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CBD6E4;align=left;spacingLeft=15;fontSize=13;fontColor=#33465E;" vertex="1" parent="1"><mxGeometry x="44" y="819" width="1352" height="66" as="geometry"/></mxCell>
-<mxCell id="foot" value="16 маршрутов · query-параметр categoryId относится к GET /products · :id — параметр пути" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=12;fontColor=#526580;spacing=0;" vertex="1" parent="1"><mxGeometry x="44" y="891" width="1352" height="20" as="geometry"/></mxCell>
-</root>
-</mxGraphModel>
-</diagram>
+<mxfile host="65bd71144e">
+    <diagram id="flower-shop-api" name="Карта API">
+        <mxGraphModel dx="1869" dy="955" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="944" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="paper" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#F7F9FD;strokeColor=none;arcSize=2;" value="" vertex="1">
+                    <mxGeometry height="904" width="1396" x="22" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="eyebrow" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=12;fontColor=#4A6490;spacing=0;fontStyle=1;" value="FLOWER SHOP  /  КУРСОВОЙ ПРОЕКТ" vertex="1">
+                    <mxGeometry height="22" width="1360" x="44" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=30;fontColor=#172B46;spacing=0;fontStyle=1;" value="Карта эндпоинтов API" vertex="1">
+                    <mxGeometry height="46" width="1360" x="44" y="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="entry" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#172B46;strokeColor=none;fontColor=#FFFFFF;fontSize=17;" value="&lt;b&gt;HTTP API · Express&lt;/b&gt;&lt;br&gt;http://localhost:5000" vertex="1">
+                    <mxGeometry height="58" width="380" x="530" y="123" as="geometry"/>
+                </mxCell>
+                <mxCell id="public" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#EDF7F3;strokeColor=#BCDCCC;strokeWidth=1.5;" value="" vertex="1">
+                    <mxGeometry height="579" width="430" x="44" y="219" as="geometry"/>
+                </mxCell>
+                <mxCell id="order" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#EEF4FD;strokeColor=#C7D9F6;strokeWidth=1.5;" value="" vertex="1">
+                    <mxGeometry height="579" width="320" x="496" y="219" as="geometry"/>
+                </mxCell>
+                <mxCell id="admin" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#F3EFFC;strokeColor=#D9CEF2;strokeWidth=1.5;" value="" vertex="1">
+                    <mxGeometry height="579" width="558" x="838" y="219" as="geometry"/>
+                </mxCell>
+                <mxCell id="to-public" edge="1" parent="1" source="entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#559379;strokeWidth=2;endArrow=block;endFill=1;exitX=0.15;exitY=1;entryX=0.5;entryY=0;" target="public">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="to-order" edge="1" parent="1" source="entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6584C2;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="order">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="to-admin" edge="1" parent="1" source="entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9476C9;strokeWidth=2;endArrow=block;endFill=1;exitX=0.85;exitY=1;entryX=0.5;entryY=0;" target="admin">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p-title" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=19;fontColor=#174D3E;spacing=0;fontStyle=1;" value="Открытые маршруты и сессия" vertex="1">
+                    <mxGeometry height="29" width="394" x="62" y="233" as="geometry"/>
+                </mxCell>
+                <mxCell id="p-caption" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=13;fontColor=#3B6256;spacing=0;" value="Открытый доступ или refresh-cookie" vertex="1">
+                    <mxGeometry height="32" width="394" x="62" y="266" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-products" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=14;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#176648&quot;&gt;GET&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/products&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#3C5068&quot;&gt;200 · Каталог, фильтр ?categoryId=…&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="53" width="394" x="62" y="302" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-register" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=14;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#2457A0&quot;&gt;POST&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/auth/register&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#3C5068&quot;&gt;201 · Регистрация с ролью user&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="53" width="394" x="62" y="424" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-login" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=14;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#2457A0&quot;&gt;POST&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/auth/login&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#3C5068&quot;&gt;200 · Access JWT и refresh-cookie&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="53" width="394" x="62" y="485" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-refresh" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=14;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#2457A0&quot;&gt;POST&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/auth/refresh&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#3C5068&quot;&gt;200 · Новый access JWT по refresh-cookie&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="53" width="394" x="62" y="546" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-logout" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=14;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#A9374A&quot;&gt;DELETE&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/auth/logout&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#3C5068&quot;&gt;200 · Отзыв сессии по refresh-cookie&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="53" width="394" x="62" y="607" as="geometry"/>
+                </mxCell>
+                <mxCell id="p-note" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=13;fontColor=#31574D;spacing=0;verticalAlign=top;" value="&lt;b&gt;Сессия&lt;/b&gt;&lt;br&gt;Access JWT в JSON действует 15 минут.&lt;br&gt;Cookie refresh_token действует 7 дней.&lt;br&gt;Примеры запросов и ответов — на вкладках 2–5." vertex="1">
+                    <mxGeometry height="88" width="394" x="62" y="678" as="geometry"/>
+                </mxCell>
+                <mxCell id="o-title" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=19;fontColor=#283F78;spacing=0;fontStyle=1;" value="Заказы" vertex="1">
+                    <mxGeometry height="29" width="284" x="514" y="233" as="geometry"/>
+                </mxCell>
+                <mxCell id="o-caption" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=13;fontColor=#415885;spacing=0;" value="Bearer JWT · роль user или admin" vertex="1">
+                    <mxGeometry height="32" width="284" x="514" y="266" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-orders" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=14;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#2457A0&quot;&gt;POST&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/orders&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#3C5068&quot;&gt;201 · Создать заказ, вернуть orderId&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="62" width="284" x="514" y="306" as="geometry"/>
+                </mxCell>
+                <mxCell id="order-input" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#F8FBFF;strokeColor=#C7D9F6;align=left;spacingLeft=12;fontSize=13;fontColor=#304B79;" value="&lt;b&gt;Тело запроса&lt;/b&gt;&lt;br&gt;{&quot;items&quot;:[{&quot;productId&quot;:&quot;7&quot;,&quot;quantity&quot;:2}]}&lt;br&gt;ID пользователя берётся из JWT." vertex="1">
+                    <mxGeometry height="106" width="284" x="514" y="387" as="geometry"/>
+                </mxCell>
+                <mxCell id="order-flow" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#F8FBFF;strokeColor=#C7D9F6;align=left;spacingLeft=12;fontSize=13;fontColor=#304B79;" value="&lt;b&gt;Порядок обработки&lt;/b&gt;&lt;br&gt;1. Проверка тела через Zod&lt;br&gt;2. Поиск товаров в PostgreSQL&lt;br&gt;3. Заказ и позиции в транзакции" vertex="1">
+                    <mxGeometry height="126" width="284" x="514" y="510" as="geometry"/>
+                </mxCell>
+                <mxCell id="o-note" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=13;fontColor=#415885;spacing=0;" value="401 · Токен отсутствует, истёк или недействителен" vertex="1">
+                    <mxGeometry height="50" width="284" x="514" y="659" as="geometry"/>
+                </mxCell>
+                <mxCell id="a-title" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=19;fontColor=#533B82;spacing=0;fontStyle=1;" value="Администрирование" vertex="1">
+                    <mxGeometry height="29" width="522" x="856" y="233" as="geometry"/>
+                </mxCell>
+                <mxCell id="a-caption" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=13;fontColor=#634F89;spacing=0;" value="Bearer JWT → проверка роли admin на всём роутере" vertex="1">
+                    <mxGeometry height="29" width="522" x="856" y="266" as="geometry"/>
+                </mxCell>
+                <mxCell id="a-products" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=12;fontColor=#634F89;spacing=0;fontStyle=1;" value="ТОВАРЫ" vertex="1">
+                    <mxGeometry height="20" width="522" x="856" y="301" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-products-0" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#176648&quot;&gt;GET&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/products&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 200 · Список" vertex="1">
+                    <mxGeometry height="35" width="522" x="856" y="326" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-products-1" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#2457A0&quot;&gt;POST&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/products&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 201 · Создать" vertex="1">
+                    <mxGeometry height="35" width="522" x="856" y="368" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-products-2" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#176648&quot;&gt;GET&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/products/:id&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 200 · Получить по ID" vertex="1">
+                    <mxGeometry height="35" width="522" x="856" y="410" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-products-3" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#6552A5&quot;&gt;PUT&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/products/:id&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 200 · Обновить" vertex="1">
+                    <mxGeometry height="35" width="522" x="856" y="452" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-products-4" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#A9374A&quot;&gt;DELETE&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/products/:id&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 204 · Удалить" vertex="1">
+                    <mxGeometry height="35" width="522" x="856" y="494" as="geometry"/>
+                </mxCell>
+                <mxCell id="a-categories" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=12;fontColor=#634F89;spacing=0;fontStyle=1;" value="КАТЕГОРИИ" vertex="1">
+                    <mxGeometry height="20" width="522" x="856" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-categories-0" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#176648&quot;&gt;GET&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/categories&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 200 · Список" vertex="1">
+                    <mxGeometry height="35" width="522" x="856" y="565" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-categories-1" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#2457A0&quot;&gt;POST&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/categories&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 201 · Создать" vertex="1">
+                    <mxGeometry height="35" width="522" x="856" y="607" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-categories-2" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#176648&quot;&gt;GET&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/categories/:id&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 200 · Получить по ID" vertex="1">
+                    <mxGeometry height="35" width="522" x="856" y="649" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-categories-3" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#6552A5&quot;&gt;PUT&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/categories/:id&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 200 · Обновить" vertex="1">
+                    <mxGeometry height="35" width="522" x="856" y="691" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-categories-4" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=13;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#A9374A&quot;&gt;DELETE&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/admin/categories/:id&lt;/font&gt;&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 204 · Удалить" vertex="1">
+                    <mxGeometry height="35" width="522" x="856" y="733" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CBD6E4;align=left;spacingLeft=15;fontSize=13;fontColor=#33465E;" value="&lt;b&gt;Общие ответы&lt;/b&gt; &amp;nbsp; 400 — некорректный запрос · 401 — недействительные данные авторизации · 403 — недостаточно прав · 404 — ресурс не найден&lt;br&gt;409 — конфликт данных или связей · 500 — ошибка сервера" vertex="1">
+                    <mxGeometry height="66" width="1352" x="44" y="819" as="geometry"/>
+                </mxCell>
+                <mxCell id="foot" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=none;strokeColor=none;align=left;fontSize=12;fontColor=#526580;spacing=0;" value="17 маршрутов · 02 Каталог и заказ · 03 Авторизация · 04 Товары · 05 Категории" vertex="1">
+                    <mxGeometry height="20" width="1352" x="44" y="891" as="geometry"/>
+                </mxCell>
+                <mxCell id="ep-public-categories" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#CFD8E6;align=left;spacingLeft=12;fontSize=14;fontColor=#1E314B;" value="&lt;b&gt;&lt;font color=&quot;#176648&quot;&gt;GET&lt;/font&gt; &lt;font face=&quot;monospace&quot;&gt;/products/categories&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#3C5068&quot;&gt;200 · Список категорий · массив {id, name}&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="53" width="394" x="62" y="363" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="details-2" name="02  Каталог и заказ">
+        <mxGraphModel dx="1977" dy="1010" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="960" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="cell-2" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#F4F7FB;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="960" width="1440" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-3" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#41698E;fillColor=none;strokeColor=none;spacing=0;" value="FLOWER SHOP    /    API     •     02    /    05" vertex="1">
+                    <mxGeometry height="24" width="950" x="42" y="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-4" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#41698E;fillColor=none;strokeColor=none;spacing=0;" value="http://localhost:5000" vertex="1">
+                    <mxGeometry height="24" width="455" x="940" y="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-5" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=32;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="Каталог и заказ" vertex="1">
+                    <mxGeometry height="44" width="1340" x="42" y="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-6" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontStyle=0;fontColor=#31574D;fillColor=none;strokeColor=none;spacing=0;" value="Оба GET открыты для всех. Для POST /orders нужен заголовок Authorization: Bearer &lt;accessToken&gt; с ролью user или admin." vertex="1">
+                    <mxGeometry height="30" width="1350" x="42" y="103" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-7" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#203954;strokeColor=none;spacing=0;" value="    МЕТОД И ПУТЬ" vertex="1">
+                    <mxGeometry height="40" width="390" x="42" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-8" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#203954;strokeColor=none;spacing=0;" value="    ЧТО ПЕРЕДАТЬ" vertex="1">
+                    <mxGeometry height="40" width="455" x="432" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-9" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#203954;strokeColor=none;spacing=0;" value="    ЧТО ВЕРНЁТ СЕРВЕР" vertex="1">
+                    <mxGeometry height="40" width="510" x="887" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-10" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#FFFFFF;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="175" width="1355" x="42" y="194" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-11" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#176648;strokeColor=none;spacing=0;" value="GET" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="204" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-12" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/products/categories" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="234" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-13" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="Без параметров и тела." vertex="1">
+                    <mxGeometry height="141" width="425" x="445" y="197" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-14" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="200  [{&quot;id&quot;:&quot;2&quot;,&quot;name&quot;:&quot;Розы&quot;}]" vertex="1">
+                    <mxGeometry height="141" width="480" x="900" y="197" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-15" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#42617F;fillColor=none;strokeColor=none;spacing=0;" value="Если категорий нет, сервер вернёт []. Используй id выбранной категории в фильтре ниже." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="338" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-16" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#EAF0F7;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="175" width="1355" x="42" y="374" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-17" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#176648;strokeColor=none;spacing=0;" value="GET" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="384" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-18" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/products" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="414" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-19" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="Без тела. Необязательный фильтр&#xa;GET /products?categoryId=2&#xa;&#xa;Без фильтра — весь каталог." vertex="1">
+                    <mxGeometry height="141" width="425" x="445" y="377" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-20" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="200  Массив товаров&#xa;[{&quot;product_id&quot;:&quot;7&quot;,&quot;product_name&quot;:&quot;Бархат&quot;,&#xa; &quot;product_image&quot;:&quot;velvet.jpg&quot;,&#xa; &quot;product_description&quot;:&quot;15 роз&quot;,&#xa; &quot;category_id&quot;:&quot;2&quot;,&quot;price&quot;:&quot;2990&quot;}]" vertex="1">
+                    <mxGeometry height="141" width="480" x="900" y="377" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-21" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#854153;fillColor=none;strokeColor=none;spacing=0;" value="400 — categoryId должен быть положительным целым без ведущих нулей в пределах Number.isSafeInteger. Нет совпадений — 200 и []." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="518" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-22" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#FFFFFF;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="175" width="1355" x="42" y="554" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-23" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#2457A0;strokeColor=none;spacing=0;" value="POST" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="564" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-24" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/orders" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="594" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-25" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="{&quot;items&quot;:[{&quot;productId&quot;:&quot;7&quot;,&quot;quantity&quot;:2}]}&#xa;&#xa;Минимум одна позиция. ID — строка цифр&#xa;без ведущего нуля. Количество — целое ≥ 1." vertex="1">
+                    <mxGeometry height="141" width="425" x="445" y="557" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-26" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="201  {&quot;orderId&quot;:&quot;15&quot;}&#xa;&#xa;Пример ошибки при отсутствии товара&#xa;400  {&quot;message&quot;:&quot;Некоторые товары не найдены&quot;,&#xa;      &quot;missingIds&quot;:[&quot;7&quot;]}" vertex="1">
+                    <mxGeometry height="141" width="480" x="900" y="557" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-27" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#854153;fillColor=none;strokeColor=none;spacing=0;" value="400 — пустой список, неверная позиция, повтор ID или неизвестный товар. 401 — отсутствует или недействителен JWT." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="698" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-28" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#DDEFE8;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="152" width="1355" x="42" y="748" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-29" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=1;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="От выбора категории до заказа" vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="757" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-30" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="1. Передай id категории в categoryId. Из полученного товара возьми product_id и передай его строкой в productId." vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="790" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-31" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="2. Для нескольких одинаковых товаров увеличь quantity. Один productId может встречаться в массиве только один раз." vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="823" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-32" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="3. Сервер берёт ID пользователя из JWT и сохраняет заказ со статусом placed вместе с позициями в одной транзакции." vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="856" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-33" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=0;fontColor=#425D78;fillColor=none;strokeColor=none;spacing=0;" value="Для тела JSON укажи Content-Type: application/json.     Ошибки контроллеров — {&quot;message&quot;:&quot;…&quot;}.     500 — {&quot;message&quot;:&quot;Ошибка сервера&quot;}." vertex="1">
+                    <mxGeometry height="30" width="1350" x="44" y="911" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="details-3" name="03  Авторизация">
+        <mxGraphModel dx="1977" dy="1010" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="960" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="cell-2" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#F4F7FB;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="960" width="1440" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-3" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#41698E;fillColor=none;strokeColor=none;spacing=0;" value="FLOWER SHOP    /    API     •     03    /    05" vertex="1">
+                    <mxGeometry height="24" width="950" x="42" y="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-4" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#41698E;fillColor=none;strokeColor=none;spacing=0;" value="http://localhost:5000" vertex="1">
+                    <mxGeometry height="24" width="455" x="940" y="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-5" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=32;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="Авторизация" vertex="1">
+                    <mxGeometry height="44" width="1340" x="42" y="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-6" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontStyle=0;fontColor=#31574D;fillColor=none;strokeColor=none;spacing=0;" value="Регистрация и вход открыты для всех. Для обновления токена и выхода клиент отправляет cookie refresh_token, полученную при входе." vertex="1">
+                    <mxGeometry height="30" width="1350" x="42" y="103" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-7" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#203954;strokeColor=none;spacing=0;" value="    МЕТОД И ПУТЬ" vertex="1">
+                    <mxGeometry height="40" width="390" x="42" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-8" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#203954;strokeColor=none;spacing=0;" value="    ЧТО ПЕРЕДАТЬ" vertex="1">
+                    <mxGeometry height="40" width="455" x="432" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-9" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#203954;strokeColor=none;spacing=0;" value="    ЧТО ВЕРНЁТ СЕРВЕР" vertex="1">
+                    <mxGeometry height="40" width="510" x="887" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-10" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#FFFFFF;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="130" width="1355" x="42" y="194" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-11" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#2457A0;strokeColor=none;spacing=0;" value="POST" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="204" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-12" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/auth/register" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="234" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-13" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="{&quot;username&quot;:&quot;petya&quot;,&#xa; &quot;email&quot;:&quot;petya@example.com&quot;,&#xa; &quot;password&quot;:&quot;Example-123!&quot;}" vertex="1">
+                    <mxGeometry height="96" width="425" x="445" y="197" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-14" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="201  {&quot;message&quot;:&quot;Пользователь зарегистрирован&quot;}&#xa;&#xa;Роль user. Для получения токенов выполни вход." vertex="1">
+                    <mxGeometry height="96" width="480" x="900" y="197" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-15" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#854153;fillColor=none;strokeColor=none;spacing=0;" value="400 — поле пропущено, пустое или не строка. 409 — имя пользователя или адрес почты уже занят." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="293" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-16" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#EAF0F7;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="130" width="1355" x="42" y="329" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-17" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#2457A0;strokeColor=none;spacing=0;" value="POST" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="339" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-18" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/auth/login" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="369" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-19" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="{&quot;email&quot;:&quot;petya@example.com&quot;,&#xa; &quot;password&quot;:&quot;Example-123!&quot;}" vertex="1">
+                    <mxGeometry height="96" width="425" x="445" y="332" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-20" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="200  {&quot;message&quot;:&quot;Успешный вход&quot;,&#xa;      &quot;accessToken&quot;:&quot;&lt;JWT&gt;&quot;,&quot;role&quot;:&quot;user&quot;}&#xa;Set-Cookie: refresh_token=&lt;токен&gt;" vertex="1">
+                    <mxGeometry height="96" width="480" x="900" y="332" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-21" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#854153;fillColor=none;strokeColor=none;spacing=0;" value="400 — поля пусты или не строки. 401 — неверная почта или пароль." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="428" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-22" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#FFFFFF;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="130" width="1355" x="42" y="464" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-23" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#2457A0;strokeColor=none;spacing=0;" value="POST" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="474" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-24" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/auth/refresh" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="504" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-25" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="Cookie: refresh_token=&lt;токен&gt;&#xa;Без тела." vertex="1">
+                    <mxGeometry height="96" width="425" x="445" y="467" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-26" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="200  {&quot;accessToken&quot;:&quot;&lt;новый JWT&gt;&quot;,&#xa;      &quot;role&quot;:&quot;user&quot;}" vertex="1">
+                    <mxGeometry height="96" width="480" x="900" y="467" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-27" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#854153;fillColor=none;strokeColor=none;spacing=0;" value="401 — cookie отсутствует, токен истёк или сессия недействительна." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="563" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-28" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#EAF0F7;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="130" width="1355" x="42" y="599" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-29" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#A9374A;strokeColor=none;spacing=0;" value="DELETE" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="609" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-30" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/auth/logout" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="639" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-31" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="Cookie: refresh_token=&lt;токен&gt;&#xa;Без тела." vertex="1">
+                    <mxGeometry height="96" width="425" x="445" y="602" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-32" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="200  {&quot;message&quot;:&quot;Пользователь успешно вышел&quot;}&#xa;Сервер очищает cookie и удаляет ключ Redis." vertex="1">
+                    <mxGeometry height="96" width="480" x="900" y="602" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-33" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#854153;fillColor=none;strokeColor=none;spacing=0;" value="400 — отсутствует или пуст refresh_token." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="698" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-34" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#DDEFE8;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="152" width="1355" x="42" y="748" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-35" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=1;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="Как использовать сессию" vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="757" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-36" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="Имя и почта приводятся к нижнему регистру без пробелов по краям. Пароль проверяется в исходном виде." vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="790" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-37" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="Значение role — user или admin. Передавай accessToken в заголовке Authorization: Bearer &lt;accessToken&gt;. Срок действия JWT — 15 минут." vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="823" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-38" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="Cookie действует 7 дней, имеет флаги HttpOnly и SameSite=Lax. В production добавляется Secure. При обновлении сервер заново читает роль из БД." vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="856" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-39" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=0;fontColor=#425D78;fillColor=none;strokeColor=none;spacing=0;" value="Для тела JSON укажи Content-Type: application/json.     Ошибки контроллеров — {&quot;message&quot;:&quot;…&quot;}.     500 — {&quot;message&quot;:&quot;Ошибка сервера&quot;}." vertex="1">
+                    <mxGeometry height="30" width="1350" x="44" y="911" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="details-4" name="04  Товары · администрирование">
+        <mxGraphModel dx="2077" dy="997" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="960" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="cell-2" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#F4F7FB;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="960" width="1440" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-3" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#41698E;fillColor=none;strokeColor=none;spacing=0;" value="FLOWER SHOP    /    API     •     04    /    05" vertex="1">
+                    <mxGeometry height="24" width="950" x="42" y="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-4" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#41698E;fillColor=none;strokeColor=none;spacing=0;" value="http://localhost:5000" vertex="1">
+                    <mxGeometry height="24" width="455" x="940" y="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-5" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=32;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="Товары · администрирование" vertex="1">
+                    <mxGeometry height="44" width="1340" x="42" y="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-6" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontStyle=0;fontColor=#31574D;fillColor=none;strokeColor=none;spacing=0;" value="Для всех пяти запросов нужен заголовок Authorization: Bearer &lt;accessToken&gt;. 401 — нет действующего JWT. 403 — роль отличается от admin." vertex="1">
+                    <mxGeometry height="30" width="1350" x="42" y="103" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-7" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#203954;strokeColor=none;spacing=0;" value="    МЕТОД И ПУТЬ" vertex="1">
+                    <mxGeometry height="40" width="390" x="42" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-8" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#203954;strokeColor=none;spacing=0;" value="    ЧТО ПЕРЕДАТЬ" vertex="1">
+                    <mxGeometry height="40" width="455" x="432" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-9" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#203954;strokeColor=none;spacing=0;" value="    ЧТО ВЕРНЁТ СЕРВЕР" vertex="1">
+                    <mxGeometry height="40" width="510" x="887" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-10" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#FFFFFF;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="103" width="1355" x="42" y="194" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-11" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#176648;strokeColor=none;spacing=0;" value="GET" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="204" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-12" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/admin/products" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="234" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-13" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="Без параметров и тела." vertex="1">
+                    <mxGeometry height="69" width="425" x="445" y="197" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-14" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="200  [{&quot;product_id&quot;:&quot;7&quot;,&quot;product_name&quot;:&quot;Бархат&quot;,&#xa; &quot;product_image&quot;:&quot;velvet.jpg&quot;,&#xa; &quot;product_description&quot;:&quot;15 роз&quot;,&#xa; &quot;category_id&quot;:&quot;2&quot;,&quot;price&quot;:&quot;2990&quot;}]" vertex="1">
+                    <mxGeometry height="71" width="480" x="900" y="197" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-15" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#42617F;fillColor=none;strokeColor=none;spacing=0;" value="Если записей нет, сервер возвращает пустой массив []." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="266" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-16" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#EAF0F7;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="103" width="1355" x="42" y="302" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-17" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#176648;strokeColor=none;spacing=0;" value="GET" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="312" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-18" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/admin/products/:id" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="342" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-19" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="В пути :id = 7&#xa;Без тела." vertex="1">
+                    <mxGeometry height="69" width="425" x="445" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-20" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="200  {&quot;product_id&quot;:&quot;7&quot;,&quot;product_name&quot;:&quot;Бархат&quot;,&#xa; &quot;product_image&quot;:&quot;velvet.jpg&quot;,&#xa; &quot;product_description&quot;:&quot;15 роз&quot;,&#xa; &quot;category_id&quot;:&quot;2&quot;,&quot;price&quot;:&quot;2990&quot;}" vertex="1">
+                    <mxGeometry height="71" width="480" x="900" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-21" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#854153;fillColor=none;strokeColor=none;spacing=0;" value="400 — неверный ID. 404 — запись не найдена." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="374" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-22" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#FFFFFF;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="103" width="1355" x="42" y="410" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-23" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#2457A0;strokeColor=none;spacing=0;" value="POST" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-24" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/admin/products" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-25" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="{&quot;product_name&quot;:&quot;Бархат&quot;,&#xa; &quot;product_image&quot;:&quot;velvet.jpg&quot;,&#xa; &quot;product_description&quot;:&quot;15 роз&quot;,&#xa; &quot;category_id&quot;:2,&quot;price&quot;:2990}" vertex="1">
+                    <mxGeometry height="71" width="425" x="445" y="413" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-26" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="201  {&quot;product_id&quot;:&quot;7&quot;,&quot;product_name&quot;:&quot;Бархат&quot;,&#xa; &quot;product_image&quot;:&quot;velvet.jpg&quot;,&#xa; &quot;product_description&quot;:&quot;15 роз&quot;,&#xa; &quot;category_id&quot;:&quot;2&quot;,&quot;price&quot;:&quot;2990&quot;}" vertex="1">
+                    <mxGeometry height="71" width="480" x="900" y="413" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-27" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#854153;fillColor=none;strokeColor=none;spacing=0;" value="400 — неверные поля или категория не найдена. 409 — конфликт имени или связей." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="482" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-28" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#EAF0F7;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="103" width="1355" x="42" y="518" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-29" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#6552A5;strokeColor=none;spacing=0;" value="PUT" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="528" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-30" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/admin/products/:id" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="558" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-31" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value=":id=7  {&quot;product_name&quot;:&quot;Бархат&quot;,&#xa; &quot;product_image&quot;:&quot;velvet.jpg&quot;,&#xa; &quot;product_description&quot;:&quot;15 роз&quot;,&#xa; &quot;category_id&quot;:2,&quot;price&quot;:2990}" vertex="1">
+                    <mxGeometry height="71" width="425" x="445" y="521" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-32" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="200  {&quot;product_id&quot;:&quot;7&quot;,&quot;product_name&quot;:&quot;Бархат&quot;,&#xa; &quot;product_image&quot;:&quot;velvet.jpg&quot;,&#xa; &quot;product_description&quot;:&quot;15 роз&quot;,&#xa; &quot;category_id&quot;:&quot;2&quot;,&quot;price&quot;:&quot;2990&quot;}" vertex="1">
+                    <mxGeometry height="71" width="480" x="900" y="521" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-33" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#854153;fillColor=none;strokeColor=none;spacing=0;" value="400 — неверные поля или категория не найдена. 409 — конфликт имени или связей. 404 — запись не найдена." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="590" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-34" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#FFFFFF;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="103" width="1355" x="42" y="626" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-35" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#A9374A;strokeColor=none;spacing=0;" value="DELETE" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="636" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-36" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/admin/products/:id" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="666" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-37" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="В пути :id = 7&#xa;Без тела." vertex="1">
+                    <mxGeometry height="69" width="425" x="445" y="629" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-38" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="204  Без тела ответа." vertex="1">
+                    <mxGeometry height="69" width="480" x="900" y="629" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-39" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#854153;fillColor=none;strokeColor=none;spacing=0;" value="400 — неверный ID. 404 — запись не найдена. 409 — товар используется в заказах." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="698" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-40" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#DDEFE8;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="152" width="1355" x="42" y="748" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-41" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=1;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="Правила для POST и PUT  ·  Все поля тела обязательны" vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="757" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-42" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="product_name, product_image и product_description — строки от 1 до 255 символов после trim(). Имя товара уникально." vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="790" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-43" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="category_id — целое число &gt; 0. price — конечное число ≥ 0. В ответах BIGINT и NUMERIC могут приходить строками." vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="823" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-44" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="Вместо :id подставь положительное целое без ведущих нулей в пределах Number.isSafeInteger. Пример пути — /admin/products/7." vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="856" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-45" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=0;fontColor=#425D78;fillColor=none;strokeColor=none;spacing=0;" value="Для тела JSON укажи Content-Type: application/json.     Ошибки контроллеров — {&quot;message&quot;:&quot;…&quot;}.     500 — {&quot;message&quot;:&quot;Ошибка сервера&quot;}." vertex="1">
+                    <mxGeometry height="30" width="1350" x="44" y="911" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="details-5" name="05  Категории · администрирование">
+        <mxGraphModel dx="2077" dy="997" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="960" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="cell-2" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#F4F7FB;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="960" width="1440" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-3" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#41698E;fillColor=none;strokeColor=none;spacing=0;" value="FLOWER SHOP    /    API     •     05    /    05" vertex="1">
+                    <mxGeometry height="24" width="950" x="42" y="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-4" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#41698E;fillColor=none;strokeColor=none;spacing=0;" value="http://localhost:5000" vertex="1">
+                    <mxGeometry height="24" width="455" x="940" y="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-5" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=32;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="Категории · администрирование" vertex="1">
+                    <mxGeometry height="44" width="1340" x="42" y="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-6" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontStyle=0;fontColor=#31574D;fillColor=none;strokeColor=none;spacing=0;" value="Для всех пяти запросов нужен заголовок Authorization: Bearer &lt;accessToken&gt;. 401 — нет действующего JWT. 403 — роль отличается от admin." vertex="1">
+                    <mxGeometry height="30" width="1350" x="42" y="103" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-7" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#203954;strokeColor=none;spacing=0;" value="    МЕТОД И ПУТЬ" vertex="1">
+                    <mxGeometry height="40" width="390" x="42" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-8" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#203954;strokeColor=none;spacing=0;" value="    ЧТО ПЕРЕДАТЬ" vertex="1">
+                    <mxGeometry height="40" width="455" x="432" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-9" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#203954;strokeColor=none;spacing=0;" value="    ЧТО ВЕРНЁТ СЕРВЕР" vertex="1">
+                    <mxGeometry height="40" width="510" x="887" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-10" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#FFFFFF;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="103" width="1355" x="42" y="194" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-11" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#176648;strokeColor=none;spacing=0;" value="GET" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="204" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-12" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/admin/categories" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="234" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-13" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="Без параметров и тела." vertex="1">
+                    <mxGeometry height="69" width="425" x="445" y="197" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-14" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="200  [{&quot;id&quot;:&quot;2&quot;,&quot;name&quot;:&quot;Розы&quot;}]" vertex="1">
+                    <mxGeometry height="69" width="480" x="900" y="197" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-15" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#42617F;fillColor=none;strokeColor=none;spacing=0;" value="Если записей нет, сервер возвращает пустой массив []." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="266" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-16" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#EAF0F7;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="103" width="1355" x="42" y="302" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-17" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#176648;strokeColor=none;spacing=0;" value="GET" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="312" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-18" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/admin/categories/:id" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="342" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-19" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="В пути :id = 2&#xa;Без тела." vertex="1">
+                    <mxGeometry height="69" width="425" x="445" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-20" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="200  {&quot;id&quot;:&quot;2&quot;,&quot;name&quot;:&quot;Розы&quot;}" vertex="1">
+                    <mxGeometry height="69" width="480" x="900" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-21" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#854153;fillColor=none;strokeColor=none;spacing=0;" value="400 — неверный ID. 404 — запись не найдена." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="374" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-22" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#FFFFFF;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="103" width="1355" x="42" y="410" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-23" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#2457A0;strokeColor=none;spacing=0;" value="POST" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-24" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/admin/categories" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-25" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="{&quot;name&quot;:&quot;Розы&quot;}" vertex="1">
+                    <mxGeometry height="69" width="425" x="445" y="413" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-26" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="201  {&quot;id&quot;:&quot;2&quot;,&quot;name&quot;:&quot;Розы&quot;}" vertex="1">
+                    <mxGeometry height="69" width="480" x="900" y="413" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-27" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#854153;fillColor=none;strokeColor=none;spacing=0;" value="400 — неверные поля. 409 — конфликт имени или связей." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="482" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-28" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#EAF0F7;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="103" width="1355" x="42" y="518" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-29" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#6552A5;strokeColor=none;spacing=0;" value="PUT" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="528" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-30" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/admin/categories/:id" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="558" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-31" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="В пути :id = 2&#xa;{&quot;name&quot;:&quot;Розы&quot;}" vertex="1">
+                    <mxGeometry height="69" width="425" x="445" y="521" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-32" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="200  {&quot;id&quot;:&quot;2&quot;,&quot;name&quot;:&quot;Розы&quot;}" vertex="1">
+                    <mxGeometry height="69" width="480" x="900" y="521" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-33" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#854153;fillColor=none;strokeColor=none;spacing=0;" value="400 — неверные поля. 409 — конфликт имени или связей. 404 — запись не найдена." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="590" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-34" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#FFFFFF;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="103" width="1355" x="42" y="626" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-35" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#FFFFFF;fillColor=#A9374A;strokeColor=none;spacing=0;" value="DELETE" vertex="1">
+                    <mxGeometry height="26" width="82" x="58" y="636" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-36" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontStyle=1;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="/admin/categories/:id" vertex="1">
+                    <mxGeometry height="30" width="360" x="58" y="666" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-37" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="В пути :id = 2&#xa;Без тела." vertex="1">
+                    <mxGeometry height="69" width="425" x="445" y="629" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-38" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=none;strokeColor=none;spacing=0;" value="204  Без тела ответа." vertex="1">
+                    <mxGeometry height="69" width="480" x="900" y="629" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-39" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontStyle=0;fontColor=#854153;fillColor=none;strokeColor=none;spacing=0;" value="400 — неверный ID. 404 — запись не найдена. 409 — в категории есть товары." vertex="1">
+                    <mxGeometry height="25" width="935" x="445" y="698" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-40" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#172B46;fillColor=#DDEFE8;strokeColor=none;spacing=0;" value="" vertex="1">
+                    <mxGeometry height="152" width="1355" x="42" y="748" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-41" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=1;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="Правила для POST и PUT  ·  Все поля тела обязательны" vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="757" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-42" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="name — уникальное название длиной от 1 до 255 символов после удаления пробелов по краям." vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="790" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-43" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="В JSON используются id и name. В таблице product_categories им соответствуют столбцы category_id и category_name." vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="823" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-44" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#1C5446;fillColor=none;strokeColor=none;spacing=0;" value="Вместо :id подставь положительное целое без ведущих нулей в пределах Number.isSafeInteger. Пример пути — /admin/categories/2." vertex="1">
+                    <mxGeometry height="32" width="1310" x="60" y="856" as="geometry"/>
+                </mxCell>
+                <mxCell id="cell-45" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontStyle=0;fontColor=#425D78;fillColor=none;strokeColor=none;spacing=0;" value="Для тела JSON укажи Content-Type: application/json.     Ошибки контроллеров — {&quot;message&quot;:&quot;…&quot;}.     500 — {&quot;message&quot;:&quot;Ошибка сервера&quot;}." vertex="1">
+                    <mxGeometry height="30" width="1350" x="44" y="911" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
 </mxfile>
