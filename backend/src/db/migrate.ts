@@ -44,7 +44,7 @@ const migrations = [
             );
 
             CREATE TABLE order_items (
-                order_id bigint NOT NULL REFERENCES orders (id),
+                order_id bigint NOT NULL REFERENCES orders (id) ON DELETE CASCADE, 
                 product_id bigint NOT NULL REFERENCES products (product_id),
                 quantity integer NOT NULL DEFAULT 1 CHECK (quantity >= 1),
                 PRIMARY KEY (order_id, product_id)
