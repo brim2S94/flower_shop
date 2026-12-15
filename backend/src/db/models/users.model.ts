@@ -1,3 +1,4 @@
+import type { UUID } from 'node:crypto'
 import { sequelize } from '../db.config.js'
 import type { InferAttributes, InferCreationAttributes, CreationOptional } from 'sequelize'
 import { DataTypes, Model } from 'sequelize'
@@ -9,7 +10,7 @@ export function isUserRole(role: unknown): role is UserRole {
 }
 
 export class User extends Model<InferAttributes<User>, InferCreationAttributes<User>> {
-    declare id: CreationOptional<number>
+    declare id: CreationOptional<UUID>
     declare username: string
     declare email: string
     declare password_hash: string
@@ -22,7 +23,6 @@ User.init(
             type: DataTypes.UUID,
             defaultValue: sequelize.literal('uuidv7()'),
             primaryKey: true,
-            autoIncrement: true,
         },
         username: {
             type: DataTypes.STRING,

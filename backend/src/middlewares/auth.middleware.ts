@@ -20,6 +20,7 @@ export const refreshTokenMiddleware: RequestHandler = async (req, res, next) => 
     }
 
     try {
+        // По значению cookie вычисляем тот же хеш, что и при входе. Сессию подтверждает существующая запись в Redis.
         const refreshHash = createHash('sha256').update(refreshToken).digest('hex')
         const userId = await redis.get(`auth:refresh:${refreshHash}`)
 
@@ -29,6 +30,7 @@ export const refreshTokenMiddleware: RequestHandler = async (req, res, next) => 
             return
         }
 
+        // При обновлении берём актуальную роль из БД, поскольку она могла измениться после входа.
         const user = await User.findByPk(userId, { attributes: ['id', 'role'] })
         if (!user || !isUserRole(user.role)) {
             await redis.del(`auth:refresh:${refreshHash}`)
@@ -37,9 +39,10 @@ export const refreshTokenMiddleware: RequestHandler = async (req, res, next) => 
             return
         }
 
+        // res.locals доступен только обработчикам этого запроса. Ответ клиенту формирует маршрут /refresh.
         res.locals.userId = userId
         res.locals.role = user.role
-        res.locals.accessToken = AuthController.signAccessToken(userId, user.role)
+        res.locals.accessToken = await AuthController.signAccessToken(res, userId, user.role)
 
         next()
     } catch (error) {
@@ -62,6 +65,7 @@ export const verifyAccessToken: RequestHandler = (req, res, next) => {
     }
 
     try {
+        // Проверяем подпись и срок действия JWT до того, как использовать sub и role в обработчиках.
         const payload = jwt.verify(token, jwtSecret, { algorithms: ['HS256'] })
 
         if (typeof payload === 'string' || typeof payload.sub !== 'string' || !payload.sub) {

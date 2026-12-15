@@ -24,7 +24,6 @@ describe('Листва', () => {
             '/cart',
             '/checkout',
             '/contacts',
-            '/guestbook',
             '/admin/login',
             '/admin/products',
             '/admin/orders',

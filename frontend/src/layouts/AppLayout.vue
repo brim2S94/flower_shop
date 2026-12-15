@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import AppHeader from '@/components/AppHeader.vue'
 import AppFooter from '@/components/AppFooter.vue'
+import { useShopStore } from '@/stores/shop'
+
+const shop = useShopStore()
 </script>
 
 <template>
@@ -14,6 +17,11 @@ import AppFooter from '@/components/AppFooter.vue'
                 /
             </template>
             {{ $route.meta.title }}
+        </div>
+        <div v-if="shop.cartError" class="row panel" role="alert">
+            <span v-if="shop.cartError === 'load'">Не удалось загрузить корзину.</span>
+            <span v-else>Изменения в корзине не сохранены.</span>
+            <button type="button" class="link" @click="shop.retryCart">Повторить</button>
         </div>
         <slot />
     </main>

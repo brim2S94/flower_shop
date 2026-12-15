@@ -1,16 +1,39 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import ProductGrid from '@/components/ProductGrid.vue'
-import { products } from '@/mocks/products'
+import { ApiService } from '@/api/api.service'
+import type { Category, Product } from '@/types/data.types'
 
 const search = ref('')
-const category = ref('Все')
-const categories = ['Все', ...new Set(products.map(product => product.category))]
+const category = ref('')
+const categories = ref<Category[]>([])
+const products = ref<Product[]>([])
+const loading = ref(true)
+const loadError = ref(false)
+
+// Запускаем запросы после монтирования, чтобы Vue сразу показал загрузку без асинхронного setup.
+onMounted(async () => {
+    try {
+        const [categoryResponse, productResponse] = await Promise.all([
+            ApiService.get<Category[]>('/products/categories'),
+            ApiService.get<Product[]>('/products'),
+        ])
+        categories.value = categoryResponse.data
+        products.value = productResponse.data
+    } catch (error) {
+        loadError.value = true
+        console.error('Failed to load catalog:', error)
+    } finally {
+        loading.value = false
+    }
+})
+
+// Пустой ID означает «Все». При смене категории или строки поиска Vue пересчитывает список без запроса к API.
 const filtered = computed(() =>
-    products.filter(
+    products.value.filter(
         product =>
-            (category.value === 'Все' || category.value === product.category) &&
-            product.name.toLowerCase().includes(search.value.trim().toLowerCase())
+            (!category.value || category.value === String(product.category_id)) &&
+            product.product_name.toLowerCase().includes(search.value.trim().toLowerCase())
     )
 )
 </script>
@@ -23,17 +46,20 @@ const filtered = computed(() =>
         </label>
     </div>
     <div class="filters">
+        <button :class="{ active: !category }" :aria-pressed="!category" @click="category = ''">Все</button>
         <button
-            v-for="name in categories"
-            :key="name"
-            :class="{ active: category === name }"
-            :aria-pressed="category === name"
-            @click="category = name"
+            v-for="item in categories"
+            :key="item.id"
+            :class="{ active: category === String(item.id) }"
+            :aria-pressed="category === String(item.id)"
+            @click="category = String(item.id)"
         >
-            {{ name }}
+            {{ item.category_name }}
         </button>
     </div>
-    <ProductGrid v-if="filtered.length" :products="filtered" />
+    <p v-if="loading">Загрузка каталога…</p>
+    <p v-else-if="loadError">Не удалось загрузить каталог</p>
+    <ProductGrid v-else-if="filtered.length" :products="filtered" />
     <p v-else>Ничего не найдено</p>
 </template>
 <style scoped>

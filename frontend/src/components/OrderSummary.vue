@@ -6,8 +6,8 @@ const shop = useShopStore()
 <template>
     <aside>
         <h2>Ваш заказ</h2>
-        <p v-for="item in shop.cart" :key="item.id" class="row">
-            <span>{{ item.name }} × {{ item.quantity }}</span>
+        <p v-for="item in shop.cart" :key="item.product_id" class="row">
+            <span>{{ item.product_name }} × {{ item.quantity }}</span>
             {{ formatPrice(item.price * item.quantity) }}
         </p>
         <h3 class="row">

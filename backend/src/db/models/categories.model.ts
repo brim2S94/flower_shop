@@ -4,7 +4,7 @@ import { DataTypes, Model } from 'sequelize'
 
 export class Categories extends Model<InferAttributes<Categories>, InferCreationAttributes<Categories>> {
     declare id: CreationOptional<number>
-    declare name: string
+    declare category_name: string
 }
 
 Categories.init(
@@ -15,7 +15,7 @@ Categories.init(
             primaryKey: true,
             autoIncrement: true,
         },
-        name: {
+        category_name: {
             field: 'category_name',
             type: DataTypes.STRING,
             allowNull: false,

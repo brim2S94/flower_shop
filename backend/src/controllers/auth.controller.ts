@@ -78,7 +78,7 @@ export class AuthController {
             const userId = String(user.id)
             const userRole = user.role
 
-            const accessToken = AuthController.signAccessToken(userId, userRole)
+            AuthController.signAccessToken(res, userId, userRole)
             const refresh = await AuthController.createRefreshToken(userId)
 
             res.cookie('refresh_token', refresh.token, {
@@ -88,7 +88,7 @@ export class AuthController {
                 maxAge: refresh.ttlSeconds * 1000,
             })
 
-            res.status(200).json({ message: 'Успешный вход', accessToken, role: userRole })
+            res.status(200).json({ message: 'Успешный вход', userId, role: userRole })
         } catch (error) {
             next(error)
         }
@@ -119,6 +119,7 @@ export class AuthController {
     }
 
     static async createRefreshToken(userId: string): Promise<RefreshTokenOptions> {
+        // Исходный токен уходит в HttpOnly-cookie. В Redis по его хешу находим владельца сессии.
         const refreshToken = randomBytes(32).toString('base64url')
         const refreshHash = createHash('sha256').update(refreshToken).digest('hex')
         const refreshTtlSeconds = 7 * 24 * 60 * 60
@@ -130,7 +131,7 @@ export class AuthController {
         return { token: refreshToken, ttlSeconds: refreshTtlSeconds }
     }
 
-    static signAccessToken(userId: string, role: UserRole): string {
+    static signAccessToken(res: Response, userId: string, role: UserRole): string {
         const jwtSecret = process.env.JWT_SECRET
 
         if (!jwtSecret) {
@@ -146,7 +147,7 @@ export class AuthController {
             algorithm: 'HS256',
             expiresIn: '15m',
         })
-
+        res.header('Authorization', `Bearer ${accessToken}`)
         return accessToken
     }
 }

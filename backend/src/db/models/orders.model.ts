@@ -4,8 +4,9 @@ import { DataTypes, Model } from 'sequelize'
 
 export class Orders extends Model<InferAttributes<Orders>, InferCreationAttributes<Orders>> {
     declare id: CreationOptional<number>
-    declare user_id: CreationOptional<number>
+    declare user_id: string
     declare status: string
+    declare total_price: number
 }
 
 Orders.init(
@@ -23,10 +24,15 @@ Orders.init(
             type: DataTypes.ENUM('cart', 'placed'),
             allowNull: false,
         },
+        total_price: {
+            type: DataTypes.DECIMAL(10, 2),
+            allowNull: false,
+        },
     },
     {
         sequelize,
         tableName: 'orders',
-        timestamps: false,
+        timestamps: true,
+        updatedAt: false,
     }
 )

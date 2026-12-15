@@ -54,10 +54,22 @@ const migrations = [
             CREATE INDEX order_items_product_id_idx ON order_items (product_id);
         `,
     },
+    {
+        name: '003_account_cart',
+        sql: `
+            ALTER TABLE orders
+                ADD COLUMN IF NOT EXISTS total_price numeric(10, 2) NOT NULL DEFAULT 0,
+                ADD COLUMN IF NOT EXISTS "createdAt" timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+            CREATE UNIQUE INDEX IF NOT EXISTS orders_one_cart_per_user
+                ON orders (user_id) WHERE status = 'cart';
+        `,
+    },
 ]
 
 async function migrate(): Promise<void> {
     const applied = await sequelize.transaction(async transaction => {
+        // При одновременном запуске двух серверов второй дождётся завершения первой транзакции и затем проверит список миграций.
         await sequelize.query('SELECT pg_advisory_xact_lock(574193, 1)', { transaction })
         await sequelize.query(
             'CREATE TABLE IF NOT EXISTS schema_migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())',

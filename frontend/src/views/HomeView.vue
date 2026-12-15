@@ -1,6 +1,24 @@
 <script setup lang="ts">
 import ProductGrid from '@/components/ProductGrid.vue'
-import { products } from '@/mocks/products'
+import { onMounted, ref } from 'vue'
+import type { Product } from '@/types/data.types'
+import { useShopStore } from '@/stores/shop'
+
+const shop = useShopStore()
+const products = ref<Product[]>([])
+const loading = ref(true)
+const loadError = ref(false)
+
+onMounted(async () => {
+    try {
+        products.value = (await shop.loadProducts()).slice(0, 4)
+    } catch (error) {
+        loadError.value = true
+        console.error('Failed to fetch products:', error)
+    } finally {
+        loading.value = false
+    }
+})
 </script>
 <template>
     <section class="hero">
@@ -25,7 +43,9 @@ import { products } from '@/mocks/products'
             <img src="@/assets/icons/arrow.svg" alt="" />
         </RouterLink>
     </div>
-    <ProductGrid :products="products.slice(0, 4)" />
+    <p v-if="loading">Загрузка букетов…</p>
+    <p v-else-if="loadError">Не удалось загрузить букеты.</p>
+    <ProductGrid v-else :products="products" />
 </template>
 <style scoped>
 .hero {

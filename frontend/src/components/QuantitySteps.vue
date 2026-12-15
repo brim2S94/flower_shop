@@ -5,9 +5,9 @@ const shop = useShopStore()
 </script>
 <template>
     <div class="steps">
-        <button aria-label="Уменьшить" @click="shop.changeQuantity(id, -1)">−</button>
+        <button aria-label="Уменьшить" :disabled="shop.cartLocked" @click="shop.changeQuantity(id, -1)">−</button>
         {{ shop.quantities[id] }}
-        <button aria-label="Увеличить" @click="shop.changeQuantity(id, 1)">+</button>
+        <button aria-label="Увеличить" :disabled="shop.cartLocked" @click="shop.changeQuantity(id, 1)">+</button>
     </div>
 </template>
 <style scoped>

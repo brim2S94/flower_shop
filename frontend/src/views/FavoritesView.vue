@@ -1,10 +1,21 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import ProductGrid from '@/components/ProductGrid.vue'
-import { products } from '@/mocks/products'
+import { ApiService } from '@/api/api.service'
+import type { Product } from '@/types/data.types'
 import { useShopStore } from '@/stores/shop'
 const shop = useShopStore()
-const favorites = computed(() => products.filter(item => shop.favorites.includes(item.id)))
+const products = ref<Product[]>([])
+const favorites = computed(() => products.value.filter(item => shop.favorites.includes(item.product_id)))
+
+onMounted(async () => {
+    try {
+        const response = await ApiService.get<Product[]>('/products')
+        products.value = response.data
+    } catch (error) {
+        console.error('Failed to fetch products:', error)
+    }
+})
 </script>
 <template>
     <h1>Избранное</h1>

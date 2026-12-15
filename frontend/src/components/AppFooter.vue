@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { sessionRole } from '@/api/api.service'
+</script>
+
 <template>
     <footer v-if="$route.path === '/'" class="home-footer">
         <div class="wrap foot-grid">
@@ -11,7 +15,6 @@
             <div>
                 <b>Магазин</b>
                 <RouterLink to="/catalog">Каталог</RouterLink>
-                <RouterLink to="/guestbook">Гостевая книга</RouterLink>
             </div>
             <div>
                 <RouterLink to="/contacts"><b>Контакты</b></RouterLink>
@@ -21,6 +24,7 @@
             <div>
                 <b>Связаться с нами</b>
                 <a href="mailto:hello@listva.example">hello@listva.example</a>
+                <RouterLink to="/account">{{ sessionRole ? 'Мой аккаунт' : 'Войти в аккаунт' }}</RouterLink>
                 <RouterLink to="/admin/login">Администратор</RouterLink>
             </div>
         </div>
@@ -28,6 +32,7 @@
     <footer v-else>
         <div class="wrap row">
             <span>© Листва · Воронеж</span>
+            <RouterLink to="/account">{{ sessionRole ? 'Мой аккаунт' : 'Войти в аккаунт' }}</RouterLink>
             <RouterLink to="/admin/login">Администратор</RouterLink>
         </div>
     </footer>

@@ -15,7 +15,6 @@ const shop = useShopStore()
         <nav :class="{ open }" @click="open = false">
             <RouterLink to="/">Главная</RouterLink>
             <RouterLink to="/catalog">Каталог</RouterLink>
-            <RouterLink to="/guestbook">Гостевая книга</RouterLink>
             <RouterLink to="/contacts">Контакты</RouterLink>
         </nav>
         <div class="actions">
@@ -26,6 +25,12 @@ const shop = useShopStore()
             <RouterLink to="/cart" class="badge" aria-label="Корзина" @click="open = false">
                 <img src="@/assets/icons/bag.svg" alt="" />
                 <small v-if="shop.count">{{ shop.count }}</small>
+            </RouterLink>
+            <RouterLink to="/orders" class="badge" aria-label="Мои заказы" title="Мои заказы" @click="open = false">
+                <img src="@/assets/icons/orders.svg" alt="" />
+            </RouterLink>
+            <RouterLink to="/account" class="badge" aria-label="Мой аккаунт" title="Мой аккаунт" @click="open = false">
+                <img src="@/assets/icons/profile.svg" alt="" />
             </RouterLink>
             <button class="menu" aria-label="Меню" :aria-expanded="open" @click="open = !open">
                 <img src="@/assets/icons/menu.svg" alt="" />
@@ -42,7 +47,6 @@ header {
 nav {
     display: flex;
     gap: 36px;
-    margin-right: 5%;
     font-size: 15px;
 }
 nav a {
@@ -52,8 +56,24 @@ nav a {
 nav .router-link-active {
     border-color: var(--green);
 }
+.actions {
+    gap: 9px;
+}
+.badge,
+.menu {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
 .badge {
     position: relative;
+    display: grid;
+    place-items: center;
+}
+.badge:hover,
+.badge.router-link-active,
+.menu:hover {
+    background: var(--light);
 }
 .badge img {
     width: 25px;
@@ -61,8 +81,8 @@ nav .router-link-active {
 }
 .badge small {
     position: absolute;
-    top: -7px;
-    right: -9px;
+    top: 0;
+    right: -2px;
     color: var(--white);
     background: var(--green);
     font-size: 11px;
@@ -77,7 +97,6 @@ nav .router-link-active {
 @media (max-width: 900px) {
     nav {
         gap: 18px;
-        margin: 0;
         font-size: 14px;
     }
 }
@@ -89,7 +108,8 @@ nav .router-link-active {
         display: none;
     }
     .menu {
-        display: block;
+        display: grid;
+        place-items: center;
     }
     nav.open {
         display: grid;
@@ -101,6 +121,22 @@ nav .router-link-active {
         padding: var(--gap);
         border: var(--border);
         border-radius: var(--radius);
+    }
+}
+@media (max-width: 430px) {
+    .actions {
+        gap: 0;
+    }
+    .badge,
+    .menu {
+        width: min(10.5vw, 40px);
+    }
+    .brand {
+        gap: 5px;
+        font-size: 25px;
+    }
+    .brand img {
+        width: 30px;
     }
 }
 </style>

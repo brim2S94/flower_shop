@@ -8,4 +8,7 @@ import express, { type Router } from 'express'
 const ordersController = new OrdersController(Orders, OrderItems, Products)
 export const ordersRouter: Router = express.Router()
 
+ordersRouter.get('/', verifyAccessToken, ordersController.getOrders.bind(ordersController))
+ordersRouter.get('/cart', verifyAccessToken, ordersController.getCart.bind(ordersController))
+ordersRouter.put('/cart', verifyAccessToken, ordersController.saveCart.bind(ordersController))
 ordersRouter.post('/', verifyAccessToken, ordersController.createOrder.bind(ordersController))

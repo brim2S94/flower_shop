@@ -33,6 +33,8 @@ services:
             REDIS_URL: redis://redis:6379
             JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env.docker}
         command: ['sh', '-c', 'npm run db:migrate && exec node dist/app.js']
+        volumes:
+            - product_images:/app/uploads/products
         ports:
             - '127.0.0.1:${APP_HOST_PORT:-5000}:5000'
         healthcheck:
@@ -54,3 +56,4 @@ services:
 
 volumes:
     postgres_data:
+    product_images:

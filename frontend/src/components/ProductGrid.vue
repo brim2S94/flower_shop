@@ -1,29 +1,32 @@
 <script setup lang="ts">
-import type { Product } from '@/mocks/products'
 import { useShopStore } from '@/stores/shop'
+import { productImageUrl } from '@/api/api.service'
 import { formatPrice } from '@/price'
 import QuantitySteps from '@/components/QuantitySteps.vue'
 import FavoriteButton from '@/components/FavoriteButton.vue'
+import type { Product } from '@/types/data.types'
 
 defineProps<{ products: Product[] }>()
+
 const shop = useShopStore()
 </script>
 <template>
     <div class="grid">
-        <article v-for="product in products" :key="product.id">
-            <RouterLink :to="'/catalog/' + product.id">
-                <img class="photo" :src="product.image" :alt="product.name" />
-                <h3>{{ product.name }}</h3>
+        <article v-for="product in products" :key="product.product_id">
+            <RouterLink :to="'/catalog/' + product.product_id">
+                <img class="photo" :src="productImageUrl(product.product_image)" :alt="product.product_name" />
+                <h3>{{ product.product_name }}</h3>
             </RouterLink>
-            <FavoriteButton class="like" :product="product" />
+            <FavoriteButton class="like" :id="product.product_id" :name="product.product_name" />
             <div class="row">
                 <strong>{{ formatPrice(product.price) }}</strong>
-                <QuantitySteps v-if="shop.quantities[product.id]" :id="product.id" />
+                <QuantitySteps v-if="shop.quantities[product.product_id]" :id="product.product_id" />
                 <button
                     v-else
                     class="circle add"
-                    :aria-label="'В корзину — ' + product.name"
-                    @click="shop.changeQuantity(product.id, 1)"
+                    :disabled="shop.cartLocked"
+                    :aria-label="'В корзину — ' + product.product_name"
+                    @click="shop.addToCart(product)"
                 >
                     <img src="@/assets/icons/bag.svg" alt="" />
                 </button>

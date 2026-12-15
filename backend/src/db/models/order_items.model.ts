@@ -4,7 +4,7 @@ import { DataTypes, Model } from 'sequelize'
 
 export class OrderItems extends Model<InferAttributes<OrderItems>, InferCreationAttributes<OrderItems>> {
     declare order_id: CreationOptional<number>
-    declare product_id: CreationOptional<number | string>
+    declare product_id: CreationOptional<string>
     declare quantity: CreationOptional<number>
 }
 

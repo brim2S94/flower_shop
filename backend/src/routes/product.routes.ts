@@ -8,3 +8,4 @@ export const productsRouter: Router = express.Router()
 
 productsRouter.get('/', productsController.getProducts.bind(productsController))
 productsRouter.get('/categories', productsController.getCategories.bind(productsController))
+productsRouter.get('/:id', productsController.getProduct.bind(productsController))
