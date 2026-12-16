@@ -1,14 +1,14 @@
-import { sequelize } from "../db.config.js";
-import type { InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
-import { DataTypes, Model } from "sequelize";
+import { sequelize } from '../db.config.js'
+import type { InferAttributes, InferCreationAttributes, CreationOptional } from 'sequelize'
+import { DataTypes, Model } from 'sequelize'
 
 export class Products extends Model<InferAttributes<Products>, InferCreationAttributes<Products>> {
-    declare product_id: CreationOptional<number | string>;
-    declare product_name: string;
-    declare product_image: string;
-    declare product_description: string;
-    declare category_id: CreationOptional<number>;
-    declare price: number;
+    declare product_id: CreationOptional<number | string>
+    declare product_name: string
+    declare product_image: string
+    declare product_description: string
+    declare category_id: CreationOptional<number>
+    declare price: number
 }
 
 Products.init(
@@ -41,7 +41,7 @@ Products.init(
     },
     {
         sequelize,
-        tableName: "products",
+        tableName: 'products',
         timestamps: false,
-    },
-);
+    }
+)

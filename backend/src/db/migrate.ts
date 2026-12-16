@@ -1,9 +1,9 @@
-import { QueryTypes } from "sequelize";
-import { sequelize } from "./db.config.js";
+import { QueryTypes } from 'sequelize'
+import { sequelize } from './db.config.js'
 
 const migrations = [
     {
-        name: "001_users_and_catalog",
+        name: '001_users_and_catalog',
         sql: `
             CREATE TYPE roles AS ENUM ('admin', 'user');
 
@@ -33,7 +33,7 @@ const migrations = [
         `,
     },
     {
-        name: "002_orders",
+        name: '002_orders',
         sql: `
             CREATE TYPE status AS ENUM ('cart', 'placed');
 
@@ -44,7 +44,7 @@ const migrations = [
             );
 
             CREATE TABLE order_items (
-                order_id bigint NOT NULL REFERENCES orders (id),
+                order_id bigint NOT NULL REFERENCES orders (id) ON DELETE CASCADE, 
                 product_id bigint NOT NULL REFERENCES products (product_id),
                 quantity integer NOT NULL DEFAULT 1 CHECK (quantity >= 1),
                 PRIMARY KEY (order_id, product_id)
@@ -54,47 +54,59 @@ const migrations = [
             CREATE INDEX order_items_product_id_idx ON order_items (product_id);
         `,
     },
-];
+    {
+        name: '003_account_cart',
+        sql: `
+            ALTER TABLE orders
+                ADD COLUMN IF NOT EXISTS total_price numeric(10, 2) NOT NULL DEFAULT 0,
+                ADD COLUMN IF NOT EXISTS "createdAt" timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+            CREATE UNIQUE INDEX IF NOT EXISTS orders_one_cart_per_user
+                ON orders (user_id) WHERE status = 'cart';
+        `,
+    },
+]
 
 async function migrate(): Promise<void> {
-    const applied = await sequelize.transaction(async (transaction) => {
-        await sequelize.query("SELECT pg_advisory_xact_lock(574193, 1)", { transaction });
+    const applied = await sequelize.transaction(async transaction => {
+        // При одновременном запуске двух серверов второй дождётся завершения первой транзакции и затем проверит список миграций.
+        await sequelize.query('SELECT pg_advisory_xact_lock(574193, 1)', { transaction })
         await sequelize.query(
-            "CREATE TABLE IF NOT EXISTS schema_migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())",
-            { transaction },
-        );
+            'CREATE TABLE IF NOT EXISTS schema_migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())',
+            { transaction }
+        )
 
-        const rows = await sequelize.query<{ name: string }>("SELECT name FROM schema_migrations", {
+        const rows = await sequelize.query<{ name: string }>('SELECT name FROM schema_migrations', {
             type: QueryTypes.SELECT,
             transaction,
-        });
-        const completed = new Set(rows.map(({ name }) => name));
-        const applied: string[] = [];
+        })
+        const completed = new Set(rows.map(({ name }) => name))
+        const applied: string[] = []
 
         for (const migration of migrations) {
             if (completed.has(migration.name)) {
-                continue;
+                continue
             }
 
-            await sequelize.query(migration.sql, { transaction });
-            await sequelize.query("INSERT INTO schema_migrations (name) VALUES ($1)", {
+            await sequelize.query(migration.sql, { transaction })
+            await sequelize.query('INSERT INTO schema_migrations (name) VALUES ($1)', {
                 bind: [migration.name],
                 transaction,
-            });
-            applied.push(migration.name);
+            })
+            applied.push(migration.name)
         }
 
-        return applied;
-    });
+        return applied
+    })
 
-    console.log(applied.length > 0 ? `Применены миграции: ${applied.join(", ")}` : "Все миграции уже применены");
+    console.log(applied.length > 0 ? `Применены миграции: ${applied.join(', ')}` : 'Все миграции уже применены')
 }
 
 try {
-    await migrate();
+    await migrate()
 } catch (error) {
-    console.error("Не удалось применить миграции PostgreSQL", error);
-    process.exitCode = 1;
+    console.error('Не удалось применить миграции PostgreSQL', error)
+    process.exitCode = 1
 } finally {
-    await sequelize.close();
+    await sequelize.close()
 }

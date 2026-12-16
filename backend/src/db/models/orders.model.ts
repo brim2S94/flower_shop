@@ -1,11 +1,12 @@
-import { sequelize } from "../db.config.js";
-import type { InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
-import { DataTypes, Model } from "sequelize";
+import { sequelize } from '../db.config.js'
+import type { InferAttributes, InferCreationAttributes, CreationOptional } from 'sequelize'
+import { DataTypes, Model } from 'sequelize'
 
 export class Orders extends Model<InferAttributes<Orders>, InferCreationAttributes<Orders>> {
-    declare id: CreationOptional<number>;
-    declare user_id: CreationOptional<number>;
-    declare status: string;
+    declare id: CreationOptional<number>
+    declare user_id: string
+    declare status: string
+    declare total_price: number
 }
 
 Orders.init(
@@ -20,13 +21,18 @@ Orders.init(
             allowNull: false,
         },
         status: {
-            type: DataTypes.ENUM("cart", "placed"),
+            type: DataTypes.ENUM('cart', 'placed'),
+            allowNull: false,
+        },
+        total_price: {
+            type: DataTypes.DECIMAL(10, 2),
             allowNull: false,
         },
     },
     {
         sequelize,
-        tableName: "orders",
-        timestamps: false,
-    },
-);
+        tableName: 'orders',
+        timestamps: true,
+        updatedAt: false,
+    }
+)

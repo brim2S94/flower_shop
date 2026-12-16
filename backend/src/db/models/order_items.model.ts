@@ -1,11 +1,11 @@
-import { sequelize } from "../db.config.js";
-import type { InferAttributes, InferCreationAttributes, CreationOptional } from "sequelize";
-import { DataTypes, Model } from "sequelize";
+import { sequelize } from '../db.config.js'
+import type { InferAttributes, InferCreationAttributes, CreationOptional } from 'sequelize'
+import { DataTypes, Model } from 'sequelize'
 
 export class OrderItems extends Model<InferAttributes<OrderItems>, InferCreationAttributes<OrderItems>> {
-    declare order_id: CreationOptional<number>;
-    declare product_id: CreationOptional<number | string>;
-    declare quantity: CreationOptional<number>;
+    declare order_id: CreationOptional<number>
+    declare product_id: CreationOptional<string>
+    declare quantity: CreationOptional<number>
 }
 
 OrderItems.init(
@@ -25,18 +25,18 @@ OrderItems.init(
             defaultValue: 1,
             validate: {
                 isInt: {
-                    msg: "Количество товара должно быть целым числом",
+                    msg: 'Количество товара должно быть целым числом',
                 },
                 min: {
                     args: [1],
-                    msg: "Количество товара должно быть не меньше 1",
+                    msg: 'Количество товара должно быть не меньше 1',
                 },
             },
         },
     },
     {
         sequelize,
-        tableName: "order_items",
+        tableName: 'order_items',
         timestamps: false,
-    },
-);
+    }
+)
