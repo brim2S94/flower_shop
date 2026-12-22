@@ -26,6 +26,7 @@ services:
             timeout: 3s
             retries: 20
 
+    # Бэкенд запускает миграции из своего Dockerfile после готовности обеих баз.
     api:
         build: ./backend
         restart: unless-stopped
@@ -38,7 +39,6 @@ services:
             DB_PASS: ${DB_PASS:?Set DB_PASS in .env.docker}
             REDIS_URL: redis://redis:6379
             JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env.docker}
-        command: ['sh', '-c', 'npm run db:migrate && exec node dist/app.js']
         volumes:
             - product_images:/app/uploads/products
         healthcheck:
@@ -58,6 +58,7 @@ services:
             redis:
                 condition: service_healthy
 
+    # Сайт и API работают в разных контейнерах одной сети. В браузере у них общий адрес.
     web:
         build: ./frontend
         restart: unless-stopped
@@ -68,7 +69,8 @@ services:
             - caddy_data:/data
             - caddy_config:/config
         healthcheck:
-            test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8081/health']
+            # Проверяем наличие собранной страницы и доступность API через Caddy.
+            test: ['CMD-SHELL', 'test -s /srv/index.html && wget -q -O /dev/null http://127.0.0.1:8081/health']
             interval: 10s
             timeout: 4s
             retries: 5

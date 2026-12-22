@@ -12,6 +12,7 @@
 
     handle {
         root * /srv
+        # При открытии /catalog/1 напрямую возвращаем index.html, чтобы Vue Router выбрал страницу.
         try_files {path} /index.html
         file_server
     }

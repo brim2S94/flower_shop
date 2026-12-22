@@ -1,3 +1,4 @@
+# Для компиляции TypeScript нужны зависимости разработки.
 FROM node:24-bookworm-slim AS build
 WORKDIR /app
 
@@ -6,6 +7,7 @@ RUN npm ci --no-audit --no-fund
 COPY src ./src
 RUN npm run build && npm prune --omit=dev --no-audit --no-fund
 
+# В рабочий образ переносим готовый JavaScript и зависимости для запуска.
 FROM node:24-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production
@@ -17,4 +19,5 @@ RUN mkdir -p /app/uploads/products && chown -R node:node /app/uploads
 
 USER node
 EXPOSE 5000
-CMD ["node", "dist/app.js"]
+# Применяем новые миграции до запуска API. Через exec Node получает сигналы остановки от Docker.
+CMD ["sh", "-c", "npm run db:migrate && exec node dist/app.js"]
