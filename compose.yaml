@@ -1,6 +1,7 @@
 services:
     db:
         image: postgres:18
+        restart: unless-stopped
         environment:
             POSTGRES_DB: ${DB_NAME:-flower_shop}
             POSTGRES_USER: ${DB_USER:-flower_shop}
@@ -15,6 +16,10 @@ services:
 
     redis:
         image: redis:7
+        restart: unless-stopped
+        command: ['redis-server', '--appendonly', 'yes']
+        volumes:
+            - redis_data:/data
         healthcheck:
             test: ['CMD', 'redis-cli', 'ping']
             interval: 3s
@@ -23,8 +28,9 @@ services:
 
     api:
         build: ./backend
+        restart: unless-stopped
         environment:
-            NODE_ENV: development
+            NODE_ENV: production
             DB_HOST: db
             DB_PORT: '5432'
             DB_NAME: ${DB_NAME:-flower_shop}
@@ -35,15 +41,13 @@ services:
         command: ['sh', '-c', 'npm run db:migrate && exec node dist/app.js']
         volumes:
             - product_images:/app/uploads/products
-        ports:
-            - '127.0.0.1:${APP_HOST_PORT:-5000}:5000'
         healthcheck:
             test:
                 [
                     'CMD',
                     'node',
                     '-e',
-                    "fetch('http://127.0.0.1:5000/products').then(r => { process.exitCode = r.ok ? 0 : 1 }, () => { process.exitCode = 1 })",
+                    "fetch('http://127.0.0.1:5000/health').then(r => { process.exitCode = r.ok ? 0 : 1 }, () => { process.exitCode = 1 })",
                 ]
             interval: 3s
             timeout: 3s
@@ -54,6 +58,24 @@ services:
             redis:
                 condition: service_healthy
 
+    web:
+        build: ./frontend
+        restart: unless-stopped
+        depends_on:
+            api:
+                condition: service_healthy
+        volumes:
+            - caddy_data:/data
+            - caddy_config:/config
+        healthcheck:
+            test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8081/health']
+            interval: 10s
+            timeout: 4s
+            retries: 5
+
 volumes:
     postgres_data:
     product_images:
+    redis_data:
+    caddy_data:
+    caddy_config:

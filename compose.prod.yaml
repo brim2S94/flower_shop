@@ -1,0 +1,8 @@
+services:
+    web:
+        environment:
+            SITE_ADDRESS: ${DOMAIN:?Set DOMAIN in .env.docker}
+        ports:
+            - '80:80'
+            - '443:443'
+            - '443:443/udp'

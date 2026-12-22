@@ -15,6 +15,7 @@ const shop = useShopStore()
         <nav :class="{ open }" @click="open = false">
             <RouterLink to="/">Главная</RouterLink>
             <RouterLink to="/catalog">Каталог</RouterLink>
+            <RouterLink to="/help">Помощь</RouterLink>
             <RouterLink to="/contacts">Контакты</RouterLink>
         </nav>
         <div class="actions">

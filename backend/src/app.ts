@@ -20,7 +20,8 @@ app.use(express.json())
 
 app.use(
     cors({
-        origin: 'http://localhost:5173',
+        // В Docker сайт и API используют один домен. CORS нужен только для локального Vite.
+        origin: process.env.NODE_ENV === 'production' ? false : 'http://localhost:5173',
         methods: 'GET, POST, PUT, DELETE',
         allowedHeaders: ['Content-Type', 'Authorization'],
         credentials: true,
@@ -28,6 +29,16 @@ app.use(
         exposedHeaders: ['Authorization'],
     })
 )
+
+app.get('/health', async (_req, res) => {
+    try {
+        if (!redis.isReady) return res.sendStatus(503)
+        await Promise.all([sequelize.authenticate(), redis.ping()])
+        return res.sendStatus(200)
+    } catch {
+        return res.sendStatus(503)
+    }
+})
 
 app.use('/uploads/products', express.static(productImageDirectory, { index: false, immutable: true, maxAge: '1y' }))
 app.use('/auth', authRouter)

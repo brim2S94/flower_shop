@@ -1,0 +1,24 @@
+{$SITE_ADDRESS} {
+    encode zstd gzip
+
+    # Express принимает /orders, а браузер обращается к /api/orders.
+    handle_path /api/* {
+        reverse_proxy api:5000
+    }
+
+    handle /uploads/products/* {
+        reverse_proxy api:5000
+    }
+
+    handle {
+        root * /srv
+        try_files {path} /index.html
+        file_server
+    }
+}
+
+# Внутренняя проверка доступности API без зависимости от выдачи сертификата.
+:8081 {
+    bind 127.0.0.1
+    reverse_proxy /health api:5000
+}

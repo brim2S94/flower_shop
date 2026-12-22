@@ -13,6 +13,12 @@ const isAdminLogin = computed(() => route.path === '/admin/login')
 const registering = ref(false)
 const username = ref('')
 const email = ref('')
+const emailPattern = /^(?!\.)(?!.*\.\.)[a-z0-9_%+.'-]+(?<!\.)@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i
+const emailTouched = ref(false)
+const invalidEmail = computed(() => {
+    const address = email.value.trim()
+    return address.length > 254 || !emailPattern.test(address)
+})
 const password = ref('')
 const errorMessage = ref('')
 const successMessage = ref('')
@@ -20,6 +26,7 @@ const submitting = ref(false)
 
 function setRegistration(enabled: boolean) {
     registering.value = enabled
+    emailTouched.value = false
     username.value = ''
     password.value = ''
     errorMessage.value = ''
@@ -30,9 +37,11 @@ watch(isAdminLogin, () => setRegistration(false))
 
 async function handleSubmit(): Promise<void> {
     if (submitting.value) return
-    submitting.value = true
     errorMessage.value = ''
     successMessage.value = ''
+    emailTouched.value = true
+    if (invalidEmail.value) return
+    submitting.value = true
     try {
         const credentials = { email: email.value.trim(), password: password.value }
         if (registering.value) {
@@ -88,7 +97,21 @@ async function handleSubmit(): Promise<void> {
         </label>
         <label>
             Электронная почта
-            <input v-model="email" type="email" :autocomplete="registering ? 'email' : 'username'" :disabled="submitting" required />
+            <input
+                v-model="email"
+                type="email"
+                maxlength="254"
+                :autocomplete="registering ? 'email' : 'username'"
+                :disabled="submitting"
+                :aria-invalid="emailTouched && invalidEmail"
+                :aria-describedby="emailTouched && invalidEmail ? 'email-error' : undefined"
+                required
+                @blur="emailTouched = true"
+                @invalid="emailTouched = true"
+            />
+            <span v-if="emailTouched && invalidEmail" id="email-error" role="alert">
+                Укажите почту в формате name@example.ru
+            </span>
         </label>
         <label>
             Пароль
@@ -114,6 +137,12 @@ async function handleSubmit(): Promise<void> {
 </template>
 
 <style scoped>
+#email-error {
+    color: #983b2d;
+}
+input[aria-invalid='true'] {
+    border-color: #983b2d;
+}
 .switch {
     color: var(--green);
     text-decoration: underline;

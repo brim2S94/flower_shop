@@ -8,6 +8,7 @@ import CheckoutView from '@/views/CheckoutView.vue'
 import OrderSuccessView from '@/views/OrderSuccessView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 import ContactsView from '@/views/ContactsView.vue'
+import HelpView from '@/views/HelpView.vue'
 import LoginView from '@/views/LoginView.vue'
 import AccountView from '@/views/AccountView.vue'
 import { restoreSession, sessionRole } from '@/api/api.service'
@@ -25,6 +26,7 @@ const router = createRouter({
         { path: '/checkout', component: CheckoutView, meta: { title: 'Оформление заказа' } },
         { path: '/order-success', component: OrderSuccessView, meta: { title: 'Заказ оформлен' } },
         { path: '/contacts', component: ContactsView, meta: { title: 'Контакты' } },
+        { path: '/help', component: HelpView, meta: { title: 'Помощь' } },
         { path: '/login', component: LoginView, meta: { title: 'Вход' } },
         { path: '/account', component: AccountView, meta: { title: 'Аккаунт' } },
         { path: '/orders', component: OrdersView, meta: { title: 'Мои заказы' } },

@@ -14,6 +14,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 dotenv.config({ path: path.resolve(__dirname, '../../../.env') })
 
+function isValidEmail(email: string): boolean {
+    const pattern = /^(?!\.)(?!.*\.\.)[a-z0-9_%+.'-]+(?<!\.)@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i
+    return email.length <= 254 && pattern.test(email)
+}
+
 interface RefreshTokenOptions {
     token: string
     ttlSeconds: number
@@ -35,13 +40,18 @@ export class AuthController {
             res.status(400).json({ message: 'Заполните имя, почту и пароль' })
             return
         }
+        const address = stringNormalizer(email)
+        if (!isValidEmail(address)) {
+            res.status(400).json({ message: 'Укажите почту в формате name@example.ru' })
+            return
+        }
         try {
             const passwordHash = await hash(password)
 
             await this.model.create({
                 username: stringNormalizer(username),
                 password_hash: passwordHash,
-                email: stringNormalizer(email),
+                email: address,
                 role: 'user',
             })
 
@@ -62,11 +72,16 @@ export class AuthController {
             res.status(400).json({ message: 'Заполните почту и пароль' })
             return
         }
+        const address = stringNormalizer(email)
+        if (!isValidEmail(address)) {
+            res.status(400).json({ message: 'Укажите почту в формате name@example.ru' })
+            return
+        }
 
         try {
             const user = await this.model.findOne({
                 where: {
-                    email: stringNormalizer(email),
+                    email: address,
                 },
             })
 
