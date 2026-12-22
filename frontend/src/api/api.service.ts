@@ -1,9 +1,11 @@
+// Axios отправляет HTTP-запросы. Типы описывают параметры запроса, ответ и конфигурацию перехватчика.
 import axios, { type AxiosRequestConfig, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
-import { ref } from 'vue'
-import productPlaceholder from '@/assets/icons/logo.svg'
-import type { RefreshResponse } from '@/types/auth.types'
+import { ref } from 'vue' // Позволяет компонентам реагировать на смену пользователя и роли.
+import productPlaceholder from '@/assets/icons/logo.svg' // Заглушка для товара без фото.
+import type { RefreshResponse } from '@/types/auth.types' // Формат ответа при обновлении токена.
 
 const api = axios.create({
+    // В Docker путь /api ведёт через Caddy к Express. При разработке можно указать адрес API напрямую.
     baseURL: import.meta.env.VITE_API_URL,
     // Браузер сам отправляет refresh-cookie на API. Заголовок Authorization для каждого запроса заполняем ниже.
     withCredentials: true,

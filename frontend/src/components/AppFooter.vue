@@ -15,6 +15,7 @@ import { sessionRole } from '@/api/api.service'
             <div>
                 <b>Магазин</b>
                 <RouterLink to="/catalog">Каталог</RouterLink>
+                <RouterLink to="/help">Помощь</RouterLink>
             </div>
             <div>
                 <RouterLink to="/contacts"><b>Контакты</b></RouterLink>
@@ -32,6 +33,7 @@ import { sessionRole } from '@/api/api.service'
     <footer v-else>
         <div class="wrap row">
             <span>© Листва · Воронеж</span>
+            <RouterLink to="/help">Помощь</RouterLink>
             <RouterLink to="/account">{{ sessionRole ? 'Мой аккаунт' : 'Войти в аккаунт' }}</RouterLink>
             <RouterLink to="/admin/login">Администратор</RouterLink>
         </div>
@@ -51,6 +53,9 @@ footer {
     color: var(--footer);
     margin-top: 56px;
     padding: 38px 0;
+}
+footer .row {
+    flex-wrap: wrap;
 }
 .foot-grid {
     display: grid;
