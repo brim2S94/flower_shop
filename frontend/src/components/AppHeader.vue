@@ -29,6 +29,7 @@ const shop = useShopStore()
             </RouterLink>
             <RouterLink to="/orders" class="badge" aria-label="Мои заказы" title="Мои заказы" @click="open = false">
                 <img src="@/assets/icons/orders.svg" alt="" />
+                <small v-if="shop.orderCount">{{ shop.orderCount }}</small>
             </RouterLink>
             <RouterLink to="/account" class="badge" aria-label="Мой аккаунт" title="Мой аккаунт" @click="open = false">
                 <img src="@/assets/icons/profile.svg" alt="" />

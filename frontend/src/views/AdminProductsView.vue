@@ -62,7 +62,8 @@ const previewSrc = computed(() => {
 })
 const imageError = ref('')
 const imageTypes = ['image/jpeg', 'image/png', 'image/webp']
-const saving = ref(false)
+const pendingAction = ref<'save' | 'delete' | null>(null)
+const saving = computed(() => pendingAction.value !== null)
 const productError = ref('')
 const savedId = ref('')
 const savedMessage = ref('')
@@ -167,7 +168,7 @@ async function saveProduct() {
         productError.value = 'Выберите фото товара.'
         return
     }
-    saving.value = true
+    pendingAction.value = 'save'
     productError.value = ''
     try {
         const fields: ProductUpdate = {
@@ -193,7 +194,28 @@ async function saveProduct() {
     } catch (error) {
         productError.value = errorText(error, 'Не удалось сохранить изменения.')
     } finally {
-        saving.value = false
+        pendingAction.value = null
+    }
+}
+
+async function deleteProduct() {
+    const id = draft.value?.product_id
+    if (!id || saving.value || addingCategory.value) return
+    // Название в черновике могло измениться без сохранения.
+    const product = products.value.find(item => item.product_id === id)
+    if (!product || !window.confirm(`Удалить товар «${product.product_name}»? Это действие нельзя отменить.`)) return
+
+    pendingAction.value = 'delete'
+    productError.value = ''
+    try {
+        await ApiService.delete<void>(`/admin/products/${id}`)
+        products.value = products.value.filter(item => item.product_id !== id)
+        shop.removeProduct(id)
+        draft.value = null
+    } catch (error) {
+        productError.value = errorText(error, 'Не удалось удалить товар.')
+    } finally {
+        pendingAction.value = null
     }
 }
 
@@ -348,10 +370,19 @@ async function addCategory() {
                     <p v-if="productError" role="alert">{{ productError }}</p>
                     <div class="actions">
                         <button class="btn" :disabled="saving || addingCategory || !!imageError">
-                            {{ saving ? 'Сохранение…' : draft.product_id ? 'Сохранить' : 'Добавить товар' }}
+                            {{ pendingAction === 'save' ? 'Сохранение…' : draft.product_id ? 'Сохранить' : 'Добавить товар' }}
                         </button>
                         <button type="button" class="link" :disabled="saving || addingCategory" @click="draft = null">
                             Отмена
+                        </button>
+                        <button
+                            v-if="draft.product_id"
+                            type="button"
+                            class="link delete"
+                            :disabled="saving || addingCategory"
+                            @click="deleteProduct"
+                        >
+                            {{ pendingAction === 'delete' ? 'Удаление…' : 'Удалить' }}
                         </button>
                     </div>
                 </form>
@@ -489,6 +520,10 @@ small {
 }
 .actions {
     flex-wrap: wrap;
+}
+.actions .delete {
+    margin-left: auto;
+    color: #a12c32;
 }
 .fields {
     display: grid;

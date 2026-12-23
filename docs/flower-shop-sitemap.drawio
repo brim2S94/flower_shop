@@ -7,7 +7,7 @@
         <mxCell id="c1" parent="1" vertex="1" value="ЛИСТВА     /     МАГАЗИН ЦВЕТОВ     /     НАВИГАЦИЯ" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontColor=#226044;">
           <mxGeometry x="48" y="30" width="820" height="24" as="geometry"/>
         </mxCell>
-        <mxCell id="c2" parent="1" vertex="1" value="Vue Router     /     16 маршрутов" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontStyle=1;align=right;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontColor=#506657;">
+        <mxCell id="c2" parent="1" vertex="1" value="Vue Router     /     17 маршрутов" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontStyle=1;align=right;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontColor=#506657;">
           <mxGeometry x="890" y="30" width="502" height="24" as="geometry"/>
         </mxCell>
         <mxCell id="c3" parent="1" vertex="1" value="Карта сайта" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=40;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontColor=#193F2E;">
@@ -30,6 +30,12 @@
         </mxCell>
         <mxCell id="home" parent="1" vertex="1" value="Главная&#10;/" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=0;fillColor=#226044;strokeColor=#226044;fontColor=#FFFFFF;">
           <mxGeometry x="600" y="193" width="240" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="help" parent="1" vertex="1" value="Помощь&#10;/help" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=0;fillColor=#FFFFFF;strokeColor=#226044;fontColor=#193F2E;">
+          <mxGeometry x="1128" y="193" width="240" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="home-help" parent="1" edge="1" source="home" target="help" style="rounded=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#226044;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=0;">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="contacts" parent="1" vertex="1" value="Контакты&#10;/contacts" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=0;fillColor=#FFFFFF;strokeColor=#226044;fontColor=#193F2E;">
           <mxGeometry x="72" y="308" width="240" height="70" as="geometry"/>
@@ -130,8 +136,17 @@
         <mxCell id="admin-products-admin-orders" parent="1" edge="1" source="admin-products" target="admin-orders" style="rounded=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#824357;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=0;">
           <mxGeometry relative="1" as="geometry"></mxGeometry>
         </mxCell>
-        <mxCell id="c11" parent="1" vertex="1" value="Только для роли admin    ·    Вход из нижнего меню сайта" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontStyle=0;align=right;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontColor=#824357;">
-          <mxGeometry x="624" y="712" width="740" height="30" as="geometry"/>
+        <mxCell id="account-admin-products" parent="1" edge="1" source="account" target="admin-products" style="rounded=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#824357;exitX=1;exitY=0.2;entryX=0.25;entryY=0;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1412" y="322"/>
+              <mxPoint x="1412" y="652"/>
+              <mxPoint x="777.5" y="652"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c11" parent="1" vertex="1" value="Только для роли admin    ·    Вход из профиля или нижнего меню" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontStyle=0;align=right;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontColor=#824357;">
+          <mxGeometry x="804" y="712" width="560" height="30" as="geometry"/>
         </mxCell>
         <mxCell id="notfound" parent="1" vertex="1" value="Страница не найдена     /:pathMatch(.*)*     ·     404 для неизвестных адресов" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=0;fillColor=#F4F6F5;strokeColor=none;fontColor=#506657;">
           <mxGeometry x="48" y="892" width="1344" height="48" as="geometry"/>

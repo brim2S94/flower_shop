@@ -1,7 +1,7 @@
 import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { ApiService, logoutSession, restoreSession, sessionUserId } from '@/api/api.service'
-import type { Product } from '@/types/data.types'
+import type { OrderDetails, Product } from '@/types/data.types'
 
 type CartQuantities = Record<string, number>
 type CartItem = Product & { quantity: number }
@@ -33,11 +33,66 @@ function saveGuestCart(value: CartQuantities) {
 
 export const useShopStore = defineStore('shop', () => {
     const favorites = ref<string[]>([])
+    // У гостя и каждого аккаунта в этом браузере свой список ID.
+    const favoritesKey = computed(() => `flower-favorites:${sessionUserId.value ?? 'guest'}`)
+
+    watch(favoritesKey, key => {
+        try {
+            const saved: unknown = JSON.parse(localStorage.getItem(key) ?? '[]')
+            favorites.value = Array.isArray(saved)
+                ? [...new Set(saved.filter(id => typeof id === 'string' && /^[1-9]\d*$/.test(id)))]
+                : []
+        } catch {
+            favorites.value = []
+        }
+    }, { immediate: true, flush: 'sync' })
+
+    function saveFavorites(ids: string[]) {
+        favorites.value = ids
+        try {
+            if (ids.length) localStorage.setItem(favoritesKey.value, JSON.stringify(ids))
+            else localStorage.removeItem(favoritesKey.value)
+        } catch {
+            // Если браузер запретил запись, избранное остаётся доступным до перезагрузки.
+        }
+    }
+
+    function reconcileFavorites(catalog: Product[]) {
+        const available = new Set(catalog.map(product => product.product_id))
+        const ids = favorites.value.filter(id => available.has(id))
+        if (ids.length !== favorites.value.length) saveFavorites(ids)
+    }
+
     const quantities = ref<CartQuantities>(readCart())
     const products = ref<Product[]>([])
     const productDetails = ref<Record<string, Product>>({})
     const removedUnavailable = ref(false)
     const lastOrder = ref<{ number: string; total: number }>()
+    const orderCount = ref<number | null>(null)
+    let pendingOrders: Promise<OrderDetails[]> | null = null
+
+    // Шапка и страница «Мои заказы» используют один запрос при открытии сайта.
+    function loadMyOrders() {
+        if (pendingOrders) return pendingOrders
+        const request = ApiService.get<OrderDetails[]>('/orders')
+            .then(({ data }) => {
+                if (pendingOrders === request) orderCount.value = data.length
+                return data
+            })
+            .finally(() => {
+                if (pendingOrders === request) pendingOrders = null
+            })
+        pendingOrders = request
+        return request
+    }
+
+    function refreshOrderCount() {
+        pendingOrders = null
+        orderCount.value = null
+        if (sessionUserId.value) void loadMyOrders().catch(() => {
+            // Если список недоступен, скрываем счётчик до следующей загрузки.
+        })
+    }
     let catalogLoaded = false
     let loadingCatalog: Promise<Product[]> | null = null
 
@@ -122,6 +177,7 @@ export const useShopStore = defineStore('shop', () => {
     watch(sessionUserId, (userId, previousId) => {
         // Новая версия позволяет игнорировать поздние ответы старой сессии.
         sessionVersion++
+        refreshOrderCount()
         pendingLoad = null
         pendingSave = null
         dirty = false
@@ -148,6 +204,17 @@ export const useShopStore = defineStore('shop', () => {
         else if (catalogLoaded) products.value.push(product)
     }
 
+    function removeProduct(id: string) {
+        products.value = products.value.filter(item => item.product_id !== id)
+        delete productDetails.value[id]
+        if (favorites.value.includes(id)) toggleFavorite(id)
+        if (quantities.value[id]) {
+            delete quantities.value[id]
+            removedUnavailable.value = true
+            if (!sessionUserId.value) saveGuestCart(quantities.value)
+        }
+    }
+
     async function loadProducts(): Promise<Product[]> {
         // Главная и корзина могут запросить каталог одновременно. Делим между ними одну загрузку.
         if (catalogLoaded) return products.value
@@ -155,6 +222,7 @@ export const useShopStore = defineStore('shop', () => {
             loadingCatalog = ApiService.get<Product[]>('/products')
                 .then(response => {
                     products.value = response.data
+                    reconcileFavorites(products.value)
                     productDetails.value = {}
                     for (const product of products.value) rememberProduct(product)
                     for (const id of Object.keys(quantities.value)) {
@@ -232,6 +300,8 @@ export const useShopStore = defineStore('shop', () => {
             const response = await ApiService.post<CreatedOrder, CartData>('/orders', cartData())
             if (version !== sessionVersion) throw new Error('Аккаунт изменился')
             lastOrder.value = { number: String(response.data.orderId), total: Number(response.data.totalPrice) }
+            if (orderCount.value === null || pendingOrders) refreshOrderCount()
+            else orderCount.value++
             clearCart()
         } finally {
             submitting.value = false
@@ -239,13 +309,14 @@ export const useShopStore = defineStore('shop', () => {
     }
 
     function toggleFavorite(id: string) {
-        if (favorites.value.includes(id)) favorites.value = favorites.value.filter(item => item !== id)
-        else favorites.value.push(id)
+        if (favorites.value.includes(id)) saveFavorites(favorites.value.filter(item => item !== id))
+        else saveFavorites([...favorites.value, id])
     }
 
     return {
+        orderCount, loadMyOrders, refreshOrderCount,
         favorites, quantities, cart, count, total, lastOrder, removedUnavailable, loadProducts,
-        cartBusy, cartLocked, cartError, retryCart, updateProduct,
+        cartBusy, cartLocked, cartError, retryCart, updateProduct, removeProduct, reconcileFavorites,
         addToCart, changeQuantity, removeFromCart, placeOrder, toggleFavorite, logout,
     }
 })

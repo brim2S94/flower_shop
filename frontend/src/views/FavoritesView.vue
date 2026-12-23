@@ -12,6 +12,7 @@ onMounted(async () => {
     try {
         const response = await ApiService.get<Product[]>('/products')
         products.value = response.data
+        shop.reconcileFavorites(products.value)
     } catch (error) {
         console.error('Failed to fetch products:', error)
     }
