@@ -12,3 +12,4 @@ ordersRouter.get('/', verifyAccessToken, ordersController.getOrders.bind(ordersC
 ordersRouter.get('/cart', verifyAccessToken, ordersController.getCart.bind(ordersController))
 ordersRouter.put('/cart', verifyAccessToken, ordersController.saveCart.bind(ordersController))
 ordersRouter.post('/', verifyAccessToken, ordersController.createOrder.bind(ordersController))
+ordersRouter.delete('/:id', verifyAccessToken, ordersController.deleteOrder.bind(ordersController))

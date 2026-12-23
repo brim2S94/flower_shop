@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { sessionRole } from '@/api/api.service'
 import { useShopStore } from '@/stores/shop'
 
 const router = useRouter()
@@ -30,6 +31,9 @@ async function logout() {
             <p>Выберите, куда перейти.</p>
             <div class="actions">
                 <RouterLink class="btn" to="/orders">Мои заказы</RouterLink>
+                <RouterLink v-if="sessionRole === 'admin'" class="btn" to="/admin/products">
+                    В админ-панель
+                </RouterLink>
                 <RouterLink class="link" to="/catalog">Каталог</RouterLink>
                 <RouterLink class="link" to="/cart">Корзина</RouterLink>
                 <RouterLink class="link" to="/favorites">Избранное</RouterLink>

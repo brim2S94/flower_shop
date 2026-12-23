@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { useShopStore } from '@/stores/shop'
 import AdminNav from '@/components/AdminNav.vue'
 import { formatPrice } from '@/price'
 import { ApiService, productImageUrl, sessionUserId } from '@/api/api.service'
 import type { AdminOrder, OrderDetails } from '@/types/data.types'
 
 const props = defineProps<{ admin?: boolean }>()
+const shop = useShopStore()
+const action = computed(() => props.admin ? 'Удалить заказ' : 'Отменить заказ')
 const orders = ref<(OrderDetails | AdminOrder)[]>([])
 const loading = ref(false)
 const loadError = ref(false)
@@ -25,10 +28,10 @@ async function loadOrders() {
     if (!sessionUserId.value) return
 
     try {
-        const response = props.admin
-            ? await ApiService.get<AdminOrder[]>('/admin/orders')
-            : await ApiService.get<OrderDetails[]>('/orders')
-        if (currentRequest === requestId) orders.value = response.data
+        const data = props.admin
+            ? (await ApiService.get<AdminOrder[]>('/admin/orders')).data
+            : await shop.loadMyOrders()
+        if (currentRequest === requestId) orders.value = data
     } catch {
         if (currentRequest === requestId) loadError.value = true
     } finally {
@@ -37,16 +40,23 @@ async function loadOrders() {
 }
 
 async function deleteOrder(id: string) {
-    if (!props.admin || !sessionUserId.value || deletingId.value !== null) return
-    if (!window.confirm(`Удалить заказ № ${id}? Он исчезнет и у покупателя. Отменить удаление нельзя.`)) return
+    if (!sessionUserId.value || deletingId.value !== null) return
+    const warning = props.admin
+        ? 'Он исчезнет и у покупателя. Отменить удаление нельзя.'
+        : 'Заказ исчезнет у вас и у магазина. Восстановить его нельзя.'
+    if (!window.confirm(`${action.value} № ${id}? ${warning}`)) return
 
     const currentRequest = requestId
     deletingId.value = id
     deleteErrorId.value = null
     try {
-        await ApiService.delete<void>(`/admin/orders/${id}`)
+        await ApiService.delete<void>(props.admin ? `/admin/orders/${id}` : `/orders/${id}`)
         // Пока сервер удалял заказ, на странице мог открыться список другого аккаунта.
-        if (currentRequest === requestId) orders.value = orders.value.filter(order => order.id !== id)
+        if (currentRequest !== requestId) return
+        const order = orders.value.find(item => item.id === id)
+        orders.value = orders.value.filter(item => item.id !== id)
+        if (!props.admin) shop.orderCount = orders.value.length
+        else if (order && 'user_id' in order && order.user_id === sessionUserId.value) shop.refreshOrderCount()
     } catch {
         if (currentRequest === requestId) deleteErrorId.value = id
     } finally {
@@ -59,7 +69,7 @@ watch([() => props.admin, sessionUserId], loadOrders, { immediate: true })
 <template>
     <AdminNav v-if="admin" />
     <div v-else class="row heading">
-        <h1>Мои заказы</h1>
+        <h1>Мои заказы<span v-if="sessionUserId && !loading && !loadError"> ({{ orders.length }})</span></h1>
         <RouterLink class="link" to="/account">В аккаунт</RouterLink>
     </div>
     <p v-if="loading">Загрузка заказов…</p>
@@ -90,20 +100,19 @@ watch([() => props.admin, sessionUserId], loadOrders, { immediate: true })
                         {{ order.createdAt ? ' · ' : '' }}{{ order.user.username }}
                     </template>
                 </span>
+                <span v-if="!admin" class="status">Оформлен</span>
                 <button
-                    v-if="admin"
                     type="button"
                     class="link remove"
                     :disabled="deletingId !== null"
-                    :aria-label="'Удалить заказ № ' + order.id"
+                    :aria-label="action + ' № ' + order.id"
                     @click="deleteOrder(order.id)"
                 >
-                    {{ deletingId === order.id ? 'Удаление…' : 'Удалить заказ' }}
+                    {{ deletingId === order.id ? (admin ? 'Удаление…' : 'Отмена…') : action }}
                 </button>
-                <span v-else class="status">Оформлен</span>
             </div>
-            <p v-if="admin && deleteErrorId === order.id" role="alert">
-                Не удалось удалить заказ № {{ order.id }}. Попробуйте ещё раз.
+            <p v-if="deleteErrorId === order.id" role="alert">
+                Не удалось {{ admin ? 'удалить' : 'отменить' }} заказ № {{ order.id }}. Попробуйте ещё раз.
             </p>
             <div v-for="item in order.items" :key="item.product_id" class="line">
                 <img class="thumbnail" :src="productImageUrl(item.product.product_image)" alt="" />
@@ -130,6 +139,7 @@ watch([() => props.admin, sessionUserId], loadOrders, { immediate: true })
     padding: 12px 0 18px;
 }
 .status {
+    margin-left: auto;
     background: var(--light);
     border-radius: var(--pill);
     color: var(--green);

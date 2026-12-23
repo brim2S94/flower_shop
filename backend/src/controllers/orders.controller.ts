@@ -46,6 +46,28 @@ export class OrdersController {
         }
     }
 
+    async deleteOrder(req: Request, res: Response, next: NextFunction): Promise<void> {
+        const id = req.params.id
+        if (typeof id !== 'string' || !/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) {
+            res.status(400).json({ message: 'Некорректный ID заказа' })
+            return
+        }
+
+        try {
+            // Проверяем владельца и статус в самом DELETE. Позиции удалит PostgreSQL по ON DELETE CASCADE.
+            const deleted = await this.ordersModel.destroy({
+                where: { id: Number(id), user_id: res.locals.userId, status: 'placed' },
+            })
+            if (!deleted) {
+                res.status(404).json({ message: 'Заказ не найден' })
+                return
+            }
+            res.status(204).end()
+        } catch (error) {
+            next(error)
+        }
+    }
+
     async getCart(_req: Request, res: Response, next: NextFunction): Promise<void> {
         try {
             const items = await this.orderItemsModel.findAll({
